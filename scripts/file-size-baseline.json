@@ -1,0 +1,8 @@
+{
+  "limit": 1000,
+  "files": {
+    "index.css": 1576,
+    "lib/translations-en.ts": 5612,
+    "pages/HomePage.tsx": 1180
+  }
+}

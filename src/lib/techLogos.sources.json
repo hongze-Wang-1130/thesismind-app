@@ -1,0 +1,2502 @@
+{
+  "note": "技术 / 软件 logo 的来源与许可（scripts/build-tech-logos.ts 生成）。品牌 logo 只用于标明这个工具 / 技术（指示性使用），商标归各权利人所有；图形没改形状和颜色，只按内容框统一了尺寸、深色主题下把黑 / 太暗的部分反白或提亮。title 为 null 的名字是门户禁用词，真名只在管理端。",
+  "packs": {
+    "logos": {
+      "label": "gilbarbara/logos（@iconify-json/logos）",
+      "license": "CC0-1.0",
+      "url": "https://github.com/gilbarbara/logos"
+    },
+    "devicon": {
+      "label": "Devicon（@iconify-json/devicon）",
+      "license": "MIT",
+      "url": "https://github.com/devicons/devicon"
+    },
+    "vscode-icons": {
+      "label": "vscode-icons（@iconify-json/vscode-icons）",
+      "license": "MIT",
+      "url": "https://github.com/vscode-icons/vscode-icons"
+    },
+    "skill-icons": {
+      "label": "skill-icons（@iconify-json/skill-icons）",
+      "license": "MIT",
+      "url": "https://github.com/tandpfun/skill-icons"
+    },
+    "si": {
+      "label": "Simple Icons（simple-icons）",
+      "license": "CC0-1.0",
+      "url": "https://github.com/simple-icons/simple-icons"
+    }
+  },
+  "logos": [
+    {
+      "id": "intellij-idea",
+      "title": "IntelliJ IDEA",
+      "file": "src/assets/tech-logos/intellij-idea.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：intellij-idea",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "pycharm",
+      "title": "PyCharm",
+      "file": "src/assets/tech-logos/pycharm.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：pycharm",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "webstorm",
+      "title": "WebStorm",
+      "file": "src/assets/tech-logos/webstorm.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：webstorm",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "clion",
+      "title": "CLion",
+      "file": "src/assets/tech-logos/clion.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：clion",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "datagrip",
+      "title": "DataGrip",
+      "file": "src/assets/tech-logos/datagrip.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：datagrip",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "goland",
+      "title": "GoLand",
+      "file": "src/assets/tech-logos/goland.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：goland",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "phpstorm",
+      "title": "PhpStorm",
+      "file": "src/assets/tech-logos/phpstorm.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：phpstorm",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jetbrains",
+      "title": "JetBrains",
+      "file": "src/assets/tech-logos/jetbrains.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：jetbrains-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vscode",
+      "title": "VS Code",
+      "file": "src/assets/tech-logos/vscode.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：visual-studio-code",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "visual-studio",
+      "title": "Visual Studio",
+      "file": "src/assets/tech-logos/visual-studio.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：visual-studio",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "eclipse",
+      "title": "Eclipse",
+      "file": "src/assets/tech-logos/eclipse.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：eclipse-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "myeclipse",
+      "title": "MyEclipse",
+      "file": "src/assets/tech-logos/myeclipse.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.genuitec.com/products/myeclipse/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.genuitec.com/products/myeclipse/"
+    },
+    {
+      "id": "android-studio",
+      "title": "Android Studio",
+      "file": "src/assets/tech-logos/android-studio.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：androidstudio",
+      "license": "MIT"
+    },
+    {
+      "id": "xcode",
+      "title": "Xcode",
+      "file": "src/assets/tech-logos/xcode.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：xcode",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hbuilderx",
+      "title": "HBuilderX",
+      "file": "src/assets/tech-logos/hbuilderx.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.dcloud.io/hbuilderx.html",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.dcloud.io/hbuilderx.html"
+    },
+    {
+      "id": "wechat-devtools",
+      "title": "微信开发者工具",
+      "file": "src/assets/tech-logos/wechat-devtools.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：wechat",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jupyter",
+      "title": "Jupyter",
+      "file": "src/assets/tech-logos/jupyter.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：jupyter",
+      "license": "MIT"
+    },
+    {
+      "id": "anaconda",
+      "title": "Anaconda",
+      "file": "src/assets/tech-logos/anaconda.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：anaconda",
+      "license": "MIT"
+    },
+    {
+      "id": "spyder",
+      "title": "Spyder",
+      "file": "src/assets/tech-logos/spyder.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：spyder",
+      "license": "MIT"
+    },
+    {
+      "id": "sublime-text",
+      "title": "Sublime Text",
+      "file": "src/assets/tech-logos/sublime-text.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：sublimetext-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "navicat",
+      "title": "Navicat",
+      "file": "src/assets/tech-logos/navicat.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.navicat.com.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.navicat.com.cn/"
+    },
+    {
+      "id": "dbeaver",
+      "title": "DBeaver",
+      "file": "src/assets/tech-logos/dbeaver.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：dbeaver",
+      "license": "MIT"
+    },
+    {
+      "id": "postman",
+      "title": "Postman",
+      "file": "src/assets/tech-logos/postman.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：postman-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "apifox",
+      "title": "Apifox",
+      "file": "src/assets/tech-logos/apifox.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：apifox",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "xshell",
+      "title": "Xshell",
+      "file": "src/assets/tech-logos/xshell.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.netsarang.com/zh/xshell/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.netsarang.com/zh/xshell/"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "file": "src/assets/tech-logos/java.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：java",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "python",
+      "title": "Python",
+      "file": "src/assets/tech-logos/python.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：python",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "file": "src/assets/tech-logos/javascript.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：javascript",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "file": "src/assets/tech-logos/typescript.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：typescript-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "file": "src/assets/tech-logos/c.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：c",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cpp",
+      "title": "C++",
+      "file": "src/assets/tech-logos/cpp.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：c-plusplus",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "file": "src/assets/tech-logos/csharp.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：c-sharp",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "dotnet",
+      "title": ".NET",
+      "file": "src/assets/tech-logos/dotnet.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：dotnet",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "file": "src/assets/tech-logos/go.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：go",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "file": "src/assets/tech-logos/kotlin.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：kotlin-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "swift",
+      "title": "Swift",
+      "file": "src/assets/tech-logos/swift.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：swift",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "file": "src/assets/tech-logos/php.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：php",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "file": "src/assets/tech-logos/rust.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：rust",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "r",
+      "title": "R",
+      "file": "src/assets/tech-logos/r.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：r-lang",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "rstudio",
+      "title": "RStudio",
+      "file": "src/assets/tech-logos/rstudio.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：rstudio",
+      "license": "MIT"
+    },
+    {
+      "id": "scala",
+      "title": "Scala",
+      "file": "src/assets/tech-logos/scala.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：scala",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "dart",
+      "title": "Dart",
+      "file": "src/assets/tech-logos/dart.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：dart",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "file": "src/assets/tech-logos/ruby.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：ruby",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lua",
+      "title": "Lua",
+      "file": "src/assets/tech-logos/lua.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：lua",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "bash",
+      "title": "Shell",
+      "file": "src/assets/tech-logos/bash.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：bash-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "visual-basic",
+      "title": "Visual Basic",
+      "file": "src/assets/tech-logos/visual-basic.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：visualbasic",
+      "license": "MIT"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "file": "src/assets/tech-logos/html.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：html-5",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "file": "src/assets/tech-logos/css.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：css-3",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "svg",
+      "title": "SVG",
+      "file": "src/assets/tech-logos/svg.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：svg",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "file": "src/assets/tech-logos/spring.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：spring-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "spring-boot",
+      "title": "Spring Boot",
+      "file": "src/assets/tech-logos/spring-boot.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：springboot",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "spring-security",
+      "title": "Spring Security",
+      "file": "src/assets/tech-logos/spring-security.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：springsecurity",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "mybatis",
+      "title": "MyBatis",
+      "file": "src/assets/tech-logos/mybatis.png",
+      "kind": "官网取来",
+      "source": "官网：https://mybatis.org/mybatis-3/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://mybatis.org/mybatis-3/"
+    },
+    {
+      "id": "hibernate",
+      "title": "Hibernate",
+      "file": "src/assets/tech-logos/hibernate.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：hibernate",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "thymeleaf",
+      "title": "Thymeleaf",
+      "file": "src/assets/tech-logos/thymeleaf.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：thymeleaf-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "struts",
+      "title": "Struts",
+      "file": "src/assets/tech-logos/struts.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：struts",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "shiro",
+      "title": "Shiro",
+      "file": "src/assets/tech-logos/shiro.png",
+      "kind": "官网取来",
+      "source": "官网：https://shiro.apache.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://shiro.apache.org/"
+    },
+    {
+      "id": "lombok",
+      "title": "Lombok",
+      "file": "src/assets/tech-logos/lombok.png",
+      "kind": "官网取来",
+      "source": "官网：https://projectlombok.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://projectlombok.org/"
+    },
+    {
+      "id": "dubbo",
+      "title": "Dubbo",
+      "file": "src/assets/tech-logos/dubbo.png",
+      "kind": "官网取来",
+      "source": "官网：https://dubbo.apache.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://dubbo.apache.org/"
+    },
+    {
+      "id": "netty",
+      "title": "Netty",
+      "file": "src/assets/tech-logos/netty.png",
+      "kind": "官网取来",
+      "source": "官网：https://netty.io/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://netty.io/"
+    },
+    {
+      "id": "django",
+      "title": "Django",
+      "file": "src/assets/tech-logos/django.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：django-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "flask",
+      "title": "Flask",
+      "file": "src/assets/tech-logos/flask.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：flask",
+      "license": "MIT"
+    },
+    {
+      "id": "x1",
+      "title": null,
+      "file": "src/assets/tech-logos/x1.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tkinter",
+      "title": "Tkinter",
+      "file": "src/assets/tech-logos/tkinter.svg",
+      "kind": "自绘",
+      "source": "自绘，参照 https://www.tcl-lang.org/",
+      "license": "自绘（照官方配色与形状特征）",
+      "url": "https://www.tcl-lang.org/"
+    },
+    {
+      "id": "qt",
+      "title": "Qt",
+      "file": "src/assets/tech-logos/qt.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：qt",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "electron",
+      "title": "Electron",
+      "file": "src/assets/tech-logos/electron.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：electron",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "nodejs",
+      "title": "Node.js",
+      "file": "src/assets/tech-logos/nodejs.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：nodejs-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "express",
+      "title": "Express",
+      "file": "src/assets/tech-logos/express.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：express",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "koa",
+      "title": "Koa",
+      "file": "src/assets/tech-logos/koa.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：koa",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "nestjs",
+      "title": "NestJS",
+      "file": "src/assets/tech-logos/nestjs.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：nestjs",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "laravel",
+      "title": "Laravel",
+      "file": "src/assets/tech-logos/laravel.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：laravel",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "thinkphp",
+      "title": "ThinkPHP",
+      "file": "src/assets/tech-logos/thinkphp.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.thinkphp.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.thinkphp.cn/"
+    },
+    {
+      "id": "gin",
+      "title": "Gin",
+      "file": "src/assets/tech-logos/gin.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：gin",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jwt",
+      "title": "JWT",
+      "file": "src/assets/tech-logos/jwt.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：jwt-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "bcrypt",
+      "title": "BCrypt",
+      "file": "src/assets/tech-logos/bcrypt.svg",
+      "kind": "自绘",
+      "source": "自绘",
+      "license": "自绘（照官方配色与形状特征）"
+    },
+    {
+      "id": "swagger",
+      "title": "Swagger",
+      "file": "src/assets/tech-logos/swagger.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：swagger",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vue",
+      "title": "Vue",
+      "file": "src/assets/tech-logos/vue.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：vue",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "pinia",
+      "title": "Pinia",
+      "file": "src/assets/tech-logos/pinia.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：pinia",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "react",
+      "title": "React",
+      "file": "src/assets/tech-logos/react.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：react",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "angular",
+      "title": "Angular",
+      "file": "src/assets/tech-logos/angular.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：angular-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "element-plus",
+      "title": "Element Plus",
+      "file": "src/assets/tech-logos/element-plus.svg",
+      "kind": "官网取来",
+      "source": "官网：https://element-plus.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://element-plus.org/"
+    },
+    {
+      "id": "ant-design",
+      "title": "Ant Design",
+      "file": "src/assets/tech-logos/ant-design.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：ant-design",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vant",
+      "title": "Vant",
+      "file": "src/assets/tech-logos/vant.png",
+      "kind": "官网取来",
+      "source": "官网：https://vant-ui.github.io/vant/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://vant-ui.github.io/vant/"
+    },
+    {
+      "id": "layui",
+      "title": "Layui",
+      "file": "src/assets/tech-logos/layui.png",
+      "kind": "官网取来",
+      "source": "官网：https://layui.dev/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://layui.dev/"
+    },
+    {
+      "id": "bootstrap",
+      "title": "Bootstrap",
+      "file": "src/assets/tech-logos/bootstrap.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：bootstrap",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tailwind",
+      "title": "Tailwind CSS",
+      "file": "src/assets/tech-logos/tailwind.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：tailwindcss-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jquery",
+      "title": "jQuery",
+      "file": "src/assets/tech-logos/jquery.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：jquery",
+      "license": "MIT"
+    },
+    {
+      "id": "uni-app",
+      "title": "uni-app",
+      "file": "src/assets/tech-logos/uni-app.png",
+      "kind": "官网取来",
+      "source": "官网：https://uniapp.dcloud.net.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://uniapp.dcloud.net.cn/"
+    },
+    {
+      "id": "wechat-miniprogram",
+      "title": "微信小程序",
+      "file": "src/assets/tech-logos/wechat-miniprogram.png",
+      "kind": "官网取来",
+      "source": "官网：https://mp.weixin.qq.com/cgi-bin/wx",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://mp.weixin.qq.com/cgi-bin/wx"
+    },
+    {
+      "id": "flutter",
+      "title": "Flutter",
+      "file": "src/assets/tech-logos/flutter.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：flutter-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "file": "src/assets/tech-logos/android.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：android-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "apple",
+      "title": "iOS",
+      "file": "src/assets/tech-logos/apple.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：apple",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vite",
+      "title": "Vite",
+      "file": "src/assets/tech-logos/vite.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：vitejs",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "webpack",
+      "title": "Webpack",
+      "file": "src/assets/tech-logos/webpack.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：webpack",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "axios",
+      "title": "Axios",
+      "file": "src/assets/tech-logos/axios.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：axios",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "echarts",
+      "title": "ECharts",
+      "file": "src/assets/tech-logos/echarts.png",
+      "kind": "官网取来",
+      "source": "官网：https://echarts.apache.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://echarts.apache.org/"
+    },
+    {
+      "id": "threejs",
+      "title": "Three.js",
+      "file": "src/assets/tech-logos/threejs.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：threejs",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "d3",
+      "title": "D3.js",
+      "file": "src/assets/tech-logos/d3.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：d3",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "leaflet",
+      "title": "Leaflet",
+      "file": "src/assets/tech-logos/leaflet.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：leaflet",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "nuxt",
+      "title": "Nuxt",
+      "file": "src/assets/tech-logos/nuxt.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：nuxt-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "nextjs",
+      "title": "Next.js",
+      "file": "src/assets/tech-logos/nextjs.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：nextjs-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "svelte",
+      "title": "Svelte",
+      "file": "src/assets/tech-logos/svelte.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：svelte-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sass",
+      "title": "Sass",
+      "file": "src/assets/tech-logos/sass.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：sass",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "less",
+      "title": "Less",
+      "file": "src/assets/tech-logos/less.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：less",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "mysql",
+      "title": "MySQL",
+      "file": "src/assets/tech-logos/mysql.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：mysql-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sqlite",
+      "title": "SQLite",
+      "file": "src/assets/tech-logos/sqlite.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：sqlite",
+      "license": "MIT"
+    },
+    {
+      "id": "postgresql",
+      "title": "PostgreSQL",
+      "file": "src/assets/tech-logos/postgresql.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：postgresql",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "oracle",
+      "title": "Oracle",
+      "file": "src/assets/tech-logos/oracle.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：oracle",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sql-server",
+      "title": "SQL Server",
+      "file": "src/assets/tech-logos/sql-server.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：microsoftsqlserver",
+      "license": "MIT"
+    },
+    {
+      "id": "mongodb",
+      "title": "MongoDB",
+      "file": "src/assets/tech-logos/mongodb.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：mongodb-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "x2",
+      "title": null,
+      "file": "src/assets/tech-logos/x2.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "elasticsearch",
+      "title": "Elasticsearch",
+      "file": "src/assets/tech-logos/elasticsearch.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：elasticsearch",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "rabbitmq",
+      "title": "RabbitMQ",
+      "file": "src/assets/tech-logos/rabbitmq.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：rabbitmq-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kafka",
+      "title": "Kafka",
+      "file": "src/assets/tech-logos/kafka.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：kafka-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "h2",
+      "title": "H2",
+      "file": "src/assets/tech-logos/h2.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：h2database",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "mariadb",
+      "title": "MariaDB",
+      "file": "src/assets/tech-logos/mariadb.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：mariadb-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "neo4j",
+      "title": "Neo4j",
+      "file": "src/assets/tech-logos/neo4j.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：neo4j",
+      "license": "MIT"
+    },
+    {
+      "id": "hbase",
+      "title": "HBase",
+      "file": "src/assets/tech-logos/hbase.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：hbase",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "minio",
+      "title": "MinIO",
+      "file": "src/assets/tech-logos/minio.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：minio",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "zookeeper",
+      "title": "ZooKeeper",
+      "file": "src/assets/tech-logos/zookeeper.png",
+      "kind": "官网取来",
+      "source": "官网：https://zookeeper.apache.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://zookeeper.apache.org/"
+    },
+    {
+      "id": "nacos",
+      "title": "Nacos",
+      "file": "src/assets/tech-logos/nacos.png",
+      "kind": "官网取来",
+      "source": "官网：https://nacos.io/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://nacos.io/"
+    },
+    {
+      "id": "git",
+      "title": "Git",
+      "file": "src/assets/tech-logos/git.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：git-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "github",
+      "title": "GitHub",
+      "file": "src/assets/tech-logos/github.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：github-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "gitee",
+      "title": "Gitee",
+      "file": "src/assets/tech-logos/gitee.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：gitee",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "gitlab",
+      "title": "GitLab",
+      "file": "src/assets/tech-logos/gitlab.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：gitlab-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "docker",
+      "title": "Docker",
+      "file": "src/assets/tech-logos/docker.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：docker-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kubernetes",
+      "title": "Kubernetes",
+      "file": "src/assets/tech-logos/kubernetes.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：kubernetes",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "linux",
+      "title": "Linux",
+      "file": "src/assets/tech-logos/linux.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：linux-tux",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ubuntu",
+      "title": "Ubuntu",
+      "file": "src/assets/tech-logos/ubuntu.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：ubuntu",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "centos",
+      "title": "CentOS",
+      "file": "src/assets/tech-logos/centos.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：centos-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "windows",
+      "title": "Windows",
+      "file": "src/assets/tech-logos/windows.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：microsoft-windows-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "nginx",
+      "title": "Nginx",
+      "file": "src/assets/tech-logos/nginx.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：nginx",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tomcat",
+      "title": "Tomcat",
+      "file": "src/assets/tech-logos/tomcat.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：tomcat",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "maven",
+      "title": "Maven",
+      "file": "src/assets/tech-logos/maven.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：maven",
+      "license": "MIT"
+    },
+    {
+      "id": "gradle",
+      "title": "Gradle",
+      "file": "src/assets/tech-logos/gradle.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：gradle",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jenkins",
+      "title": "Jenkins",
+      "file": "src/assets/tech-logos/jenkins.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：jenkins",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "npm",
+      "title": "npm",
+      "file": "src/assets/tech-logos/npm.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：npm-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "jmeter",
+      "title": "JMeter",
+      "file": "src/assets/tech-logos/jmeter.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：apachejmeter",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "junit",
+      "title": "JUnit",
+      "file": "src/assets/tech-logos/junit.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：junit",
+      "license": "MIT"
+    },
+    {
+      "id": "selenium",
+      "title": "Selenium",
+      "file": "src/assets/tech-logos/selenium.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：selenium",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tensorflow",
+      "title": "TensorFlow",
+      "file": "src/assets/tech-logos/tensorflow.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：tensorflow",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch",
+      "file": "src/assets/tech-logos/pytorch.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：pytorch-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "keras",
+      "title": "Keras",
+      "file": "src/assets/tech-logos/keras.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：keras",
+      "license": "MIT"
+    },
+    {
+      "id": "opencv",
+      "title": "OpenCV",
+      "file": "src/assets/tech-logos/opencv.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：opencv",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "yolo",
+      "title": "YOLO",
+      "file": "src/assets/tech-logos/yolo.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：yolo",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "ultralytics",
+      "title": "Ultralytics",
+      "file": "src/assets/tech-logos/ultralytics.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：ultralytics",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "scikit-learn",
+      "title": "scikit-learn",
+      "file": "src/assets/tech-logos/scikit-learn.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：scikitlearn",
+      "license": "MIT"
+    },
+    {
+      "id": "pandas",
+      "title": "Pandas",
+      "file": "src/assets/tech-logos/pandas.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：pandas-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "numpy",
+      "title": "NumPy",
+      "file": "src/assets/tech-logos/numpy.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：numpy",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "matplotlib",
+      "title": "Matplotlib",
+      "file": "src/assets/tech-logos/matplotlib.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：matplotlib-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "scipy",
+      "title": "SciPy",
+      "file": "src/assets/tech-logos/scipy.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：scipy",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hadoop",
+      "title": "Hadoop",
+      "file": "src/assets/tech-logos/hadoop.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：hadoop",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "spark",
+      "title": "Spark",
+      "file": "src/assets/tech-logos/spark.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：apache-spark",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hive",
+      "title": "Hive",
+      "file": "src/assets/tech-logos/hive.png",
+      "kind": "官网取来",
+      "source": "官网：https://hive.apache.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://hive.apache.org/"
+    },
+    {
+      "id": "flink",
+      "title": "Flink",
+      "file": "src/assets/tech-logos/flink.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：apache-flink-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "scrapy",
+      "title": "Scrapy",
+      "file": "src/assets/tech-logos/scrapy.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：scrapy",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "paddlepaddle",
+      "title": "飞桨",
+      "file": "src/assets/tech-logos/paddlepaddle.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：paddlepaddle",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hugging-face",
+      "title": "Hugging Face",
+      "file": "src/assets/tech-logos/hugging-face.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：hugging-face-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tableau",
+      "title": "Tableau",
+      "file": "src/assets/tech-logos/tableau.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：tableau-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "power-bi",
+      "title": "Power BI",
+      "file": "src/assets/tech-logos/power-bi.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：microsoft-power-bi",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "grafana",
+      "title": "Grafana",
+      "file": "src/assets/tech-logos/grafana.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：grafana",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "keil",
+      "title": "Keil",
+      "file": "src/assets/tech-logos/keil.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.keil.arm.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.keil.arm.com/"
+    },
+    {
+      "id": "stm32",
+      "title": "STM32",
+      "file": "src/assets/tech-logos/stm32.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：stmicroelectronics",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "espressif",
+      "title": "ESP32",
+      "file": "src/assets/tech-logos/espressif.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：espressif",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "arduino",
+      "title": "Arduino",
+      "file": "src/assets/tech-logos/arduino.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：arduino",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "raspberry-pi",
+      "title": "Raspberry Pi",
+      "file": "src/assets/tech-logos/raspberry-pi.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：raspberry-pi",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "proteus",
+      "title": "Proteus",
+      "file": "src/assets/tech-logos/proteus.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-proteus",
+      "license": "MIT"
+    },
+    {
+      "id": "multisim",
+      "title": "Multisim",
+      "file": "src/assets/tech-logos/multisim.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：multisim",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "altium",
+      "title": "Altium Designer",
+      "file": "src/assets/tech-logos/altium.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.altium.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.altium.com/"
+    },
+    {
+      "id": "lceda",
+      "title": "嘉立创 EDA",
+      "file": "src/assets/tech-logos/lceda.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：easyeda",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kicad",
+      "title": "KiCad",
+      "file": "src/assets/tech-logos/kicad.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：kicad",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "quartus",
+      "title": "Quartus",
+      "file": "src/assets/tech-logos/quartus.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：intel",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "vivado",
+      "title": "Vivado",
+      "file": "src/assets/tech-logos/vivado.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：amd",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "verilog",
+      "title": "Verilog",
+      "file": "src/assets/tech-logos/verilog.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-verilog",
+      "license": "MIT"
+    },
+    {
+      "id": "vhdl",
+      "title": "VHDL",
+      "file": "src/assets/tech-logos/vhdl.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-vhdl",
+      "license": "MIT"
+    },
+    {
+      "id": "labview",
+      "title": "LabVIEW",
+      "file": "src/assets/tech-logos/labview.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：labview",
+      "license": "MIT"
+    },
+    {
+      "id": "tia-portal",
+      "title": "博途 TIA Portal",
+      "file": "src/assets/tech-logos/tia-portal.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.siemens.com/global/en/products/automation/industry-software/automation-software/tia-portal.html",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.siemens.com/global/en/products/automation/industry-software/automation-software/tia-portal.html"
+    },
+    {
+      "id": "step7",
+      "title": "STEP 7",
+      "file": "src/assets/tech-logos/step7.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.siemens.com/global/en/products/automation/industry-software/automation-software/tia-portal/software/step7-tia-portal.html",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.siemens.com/global/en/products/automation/industry-software/automation-software/tia-portal/software/step7-tia-portal.html"
+    },
+    {
+      "id": "wincc",
+      "title": "WinCC",
+      "file": "src/assets/tech-logos/wincc.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.siemens.com/global/en/products/automation/industry-software/automation-software/scada/simatic-wincc-v7.html",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.siemens.com/global/en/products/automation/industry-software/automation-software/scada/simatic-wincc-v7.html"
+    },
+    {
+      "id": "gx-works",
+      "title": "GX Works",
+      "file": "src/assets/tech-logos/gx-works.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：mitsubishi",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "codesys",
+      "title": "CODESYS",
+      "file": "src/assets/tech-logos/codesys.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.codesys.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.codesys.com/"
+    },
+    {
+      "id": "omron",
+      "title": "欧姆龙",
+      "file": "src/assets/tech-logos/omron.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.omron.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.omron.com/"
+    },
+    {
+      "id": "schneider",
+      "title": "施耐德",
+      "file": "src/assets/tech-logos/schneider.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：schneiderelectric",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "kingview",
+      "title": "组态王",
+      "file": "src/assets/tech-logos/kingview.png",
+      "kind": "官网取来",
+      "source": "官网：http://www.kingview.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "http://www.kingview.com/"
+    },
+    {
+      "id": "mcgs",
+      "title": "MCGS",
+      "file": "src/assets/tech-logos/mcgs.png",
+      "kind": "官网取来",
+      "source": "官网：http://www.mcgs.com.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "http://www.mcgs.com.cn/"
+    },
+    {
+      "id": "solidworks",
+      "title": "SolidWorks",
+      "file": "src/assets/tech-logos/solidworks.svg",
+      "kind": "自绘",
+      "source": "自绘，参照 https://www.solidworks.com/",
+      "license": "自绘（照官方配色与形状特征）",
+      "url": "https://www.solidworks.com/"
+    },
+    {
+      "id": "ug-nx",
+      "title": "UG NX",
+      "file": "src/assets/tech-logos/ug-nx.png",
+      "kind": "官网取来",
+      "source": "官网：https://plm.sw.siemens.com/en-US/nx/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://plm.sw.siemens.com/en-US/nx/"
+    },
+    {
+      "id": "creo",
+      "title": "Creo",
+      "file": "src/assets/tech-logos/creo.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.ptc.com/en/products/creo",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.ptc.com/en/products/creo"
+    },
+    {
+      "id": "catia",
+      "title": "CATIA",
+      "file": "src/assets/tech-logos/catia.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：dassaultsystemes",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "inventor",
+      "title": "Inventor",
+      "file": "src/assets/tech-logos/inventor.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autodesk",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "autocad",
+      "title": "AutoCAD",
+      "file": "src/assets/tech-logos/autocad.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autocad",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "autodesk",
+      "title": "Autodesk",
+      "file": "src/assets/tech-logos/autodesk.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autodesk",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "fusion",
+      "title": "Fusion 360",
+      "file": "src/assets/tech-logos/fusion.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：fusion",
+      "license": "MIT"
+    },
+    {
+      "id": "caxa",
+      "title": "CAXA",
+      "file": "src/assets/tech-logos/caxa.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.caxa.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.caxa.com/"
+    },
+    {
+      "id": "ansys",
+      "title": "ANSYS",
+      "file": "src/assets/tech-logos/ansys.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：ansys",
+      "license": "MIT"
+    },
+    {
+      "id": "abaqus",
+      "title": "ABAQUS",
+      "file": "src/assets/tech-logos/abaqus.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：dassaultsystemes",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "adams",
+      "title": "ADAMS",
+      "file": "src/assets/tech-logos/adams.svg",
+      "kind": "自绘",
+      "source": "自绘，参照 https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams",
+      "license": "自绘（照官方配色与形状特征）",
+      "url": "https://hexagon.com/products/product-groups/computer-aided-engineering-software/adams"
+    },
+    {
+      "id": "comsol",
+      "title": "COMSOL",
+      "file": "src/assets/tech-logos/comsol.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.comsol.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.comsol.com/"
+    },
+    {
+      "id": "freecad",
+      "title": "FreeCAD",
+      "file": "src/assets/tech-logos/freecad.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：freecad",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "mastercam",
+      "title": "Mastercam",
+      "file": "src/assets/tech-logos/mastercam.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.mastercam.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.mastercam.com/"
+    },
+    {
+      "id": "revit",
+      "title": "Revit",
+      "file": "src/assets/tech-logos/revit.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autodeskrevit",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "civil-3d",
+      "title": "Civil 3D",
+      "file": "src/assets/tech-logos/civil-3d.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autodesk",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "navisworks",
+      "title": "Navisworks",
+      "file": "src/assets/tech-logos/navisworks.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：autodesk",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tangent",
+      "title": "天正建筑",
+      "file": "src/assets/tech-logos/tangent.png",
+      "kind": "官网取来",
+      "source": "官网：http://www.tangent.com.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "http://www.tangent.com.cn/"
+    },
+    {
+      "id": "pkpm",
+      "title": "PKPM",
+      "file": "src/assets/tech-logos/pkpm.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.pkpm.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.pkpm.cn/"
+    },
+    {
+      "id": "yjk",
+      "title": "盈建科 YJK",
+      "file": "src/assets/tech-logos/yjk.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.yjk.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.yjk.cn/"
+    },
+    {
+      "id": "glodon",
+      "title": "广联达",
+      "file": "src/assets/tech-logos/glodon.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.glodon.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.glodon.com/"
+    },
+    {
+      "id": "midas",
+      "title": "MIDAS",
+      "file": "src/assets/tech-logos/midas.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.midasit.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.midasit.com/"
+    },
+    {
+      "id": "sketchup",
+      "title": "SketchUp",
+      "file": "src/assets/tech-logos/sketchup.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：sketchup",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "rhino",
+      "title": "Rhino",
+      "file": "src/assets/tech-logos/rhino.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：rhinoceros",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "grasshopper",
+      "title": "Grasshopper",
+      "file": "src/assets/tech-logos/grasshopper.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.grasshopper3d.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.grasshopper3d.com/"
+    },
+    {
+      "id": "lumion",
+      "title": "Lumion",
+      "file": "src/assets/tech-logos/lumion.png",
+      "kind": "官网取来",
+      "source": "官网：https://lumion.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://lumion.com/"
+    },
+    {
+      "id": "enscape",
+      "title": "Enscape",
+      "file": "src/assets/tech-logos/enscape.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.chaos.com/enscape",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.chaos.com/enscape"
+    },
+    {
+      "id": "d5",
+      "title": "D5 渲染器",
+      "file": "src/assets/tech-logos/d5.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.d5render.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.d5render.com/"
+    },
+    {
+      "id": "vray",
+      "title": "V-Ray",
+      "file": "src/assets/tech-logos/vray.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.chaos.com/vray",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.chaos.com/vray"
+    },
+    {
+      "id": "3ds-max",
+      "title": "3ds Max",
+      "file": "src/assets/tech-logos/3ds-max.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：3dsmax",
+      "license": "MIT"
+    },
+    {
+      "id": "arcgis",
+      "title": "ArcGIS",
+      "file": "src/assets/tech-logos/arcgis.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：arcgis",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "qgis",
+      "title": "QGIS",
+      "file": "src/assets/tech-logos/qgis.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：qgis",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "photoshop",
+      "title": "Photoshop",
+      "file": "src/assets/tech-logos/photoshop.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-photoshop",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "illustrator",
+      "title": "Illustrator",
+      "file": "src/assets/tech-logos/illustrator.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-illustrator",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "indesign",
+      "title": "InDesign",
+      "file": "src/assets/tech-logos/indesign.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-indesign",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "lightroom",
+      "title": "Lightroom",
+      "file": "src/assets/tech-logos/lightroom.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-lightroom",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "xd",
+      "title": "Adobe XD",
+      "file": "src/assets/tech-logos/xd.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-xd",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "dreamweaver",
+      "title": "Dreamweaver",
+      "file": "src/assets/tech-logos/dreamweaver.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-dreamweaver",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "animate",
+      "title": "Animate",
+      "file": "src/assets/tech-logos/animate.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-animate",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "coreldraw",
+      "title": "CorelDRAW",
+      "file": "src/assets/tech-logos/coreldraw.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：coreldraw",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "figma",
+      "title": "Figma",
+      "file": "src/assets/tech-logos/figma.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：figma",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "sketch",
+      "title": "Sketch",
+      "file": "src/assets/tech-logos/sketch.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：sketch",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "axure",
+      "title": "Axure RP",
+      "file": "src/assets/tech-logos/axure.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.axure.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.axure.com/"
+    },
+    {
+      "id": "modao",
+      "title": "墨刀",
+      "file": "src/assets/tech-logos/modao.png",
+      "kind": "官网取来",
+      "source": "官网：https://modao.cc/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://modao.cc/"
+    },
+    {
+      "id": "mastergo",
+      "title": "MasterGo",
+      "file": "src/assets/tech-logos/mastergo.png",
+      "kind": "官网取来",
+      "source": "官网：https://mastergo.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://mastergo.com/"
+    },
+    {
+      "id": "jsdesign",
+      "title": "即时设计",
+      "file": "src/assets/tech-logos/jsdesign.png",
+      "kind": "官网取来",
+      "source": "官网：https://js.design/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://js.design/"
+    },
+    {
+      "id": "canva",
+      "title": "Canva",
+      "file": "src/assets/tech-logos/canva.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：canva",
+      "license": "MIT"
+    },
+    {
+      "id": "procreate",
+      "title": "Procreate",
+      "file": "src/assets/tech-logos/procreate.png",
+      "kind": "官网取来",
+      "source": "官网：https://procreate.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://procreate.com/"
+    },
+    {
+      "id": "krita",
+      "title": "Krita",
+      "file": "src/assets/tech-logos/krita.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：krita",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "gimp",
+      "title": "GIMP",
+      "file": "src/assets/tech-logos/gimp.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：gimp",
+      "license": "MIT"
+    },
+    {
+      "id": "inkscape",
+      "title": "Inkscape",
+      "file": "src/assets/tech-logos/inkscape.png",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：inkscape",
+      "license": "MIT"
+    },
+    {
+      "id": "keyshot",
+      "title": "KeyShot",
+      "file": "src/assets/tech-logos/keyshot.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.keyshot.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.keyshot.com/"
+    },
+    {
+      "id": "zbrush",
+      "title": "ZBrush",
+      "file": "src/assets/tech-logos/zbrush.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.maxon.net/en/zbrush",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.maxon.net/en/zbrush"
+    },
+    {
+      "id": "clo3d",
+      "title": "CLO 3D",
+      "file": "src/assets/tech-logos/clo3d.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.clo3d.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.clo3d.com/"
+    },
+    {
+      "id": "marvelous-designer",
+      "title": "Marvelous Designer",
+      "file": "src/assets/tech-logos/marvelous-designer.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.marvelousdesigner.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.marvelousdesigner.com/"
+    },
+    {
+      "id": "richpeace",
+      "title": "富怡服装 CAD",
+      "file": "src/assets/tech-logos/richpeace.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.richpeace.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.richpeace.com/"
+    },
+    {
+      "id": "premiere",
+      "title": "Premiere",
+      "file": "src/assets/tech-logos/premiere.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-premiere",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "after-effects",
+      "title": "After Effects",
+      "file": "src/assets/tech-logos/after-effects.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：adobe-after-effects",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "audition",
+      "title": "Audition",
+      "file": "src/assets/tech-logos/audition.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "skill-icons（@iconify-json/skill-icons）：audition",
+      "license": "MIT"
+    },
+    {
+      "id": "davinci",
+      "title": "达芬奇",
+      "file": "src/assets/tech-logos/davinci.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：davinciresolve",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "capcut",
+      "title": "剪映",
+      "file": "src/assets/tech-logos/capcut.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.capcut.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.capcut.cn/"
+    },
+    {
+      "id": "final-cut",
+      "title": "Final Cut Pro",
+      "file": "src/assets/tech-logos/final-cut.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.apple.com/final-cut-pro/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.apple.com/final-cut-pro/"
+    },
+    {
+      "id": "maya",
+      "title": "Maya",
+      "file": "src/assets/tech-logos/maya.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：maya",
+      "license": "MIT"
+    },
+    {
+      "id": "blender",
+      "title": "Blender",
+      "file": "src/assets/tech-logos/blender.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：blender",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "c4d",
+      "title": "C4D",
+      "file": "src/assets/tech-logos/c4d.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：cinema4d",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "houdini",
+      "title": "Houdini",
+      "file": "src/assets/tech-logos/houdini.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：houdini",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "unity",
+      "title": "Unity",
+      "file": "src/assets/tech-logos/unity.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：unity",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "unreal",
+      "title": "Unreal Engine",
+      "file": "src/assets/tech-logos/unreal.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：unrealengine-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "godot",
+      "title": "Godot",
+      "file": "src/assets/tech-logos/godot.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：godot-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "matlab",
+      "title": "MATLAB",
+      "file": "src/assets/tech-logos/matlab.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：matlab",
+      "license": "MIT"
+    },
+    {
+      "id": "simulink",
+      "title": "Simulink",
+      "file": "src/assets/tech-logos/simulink.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.mathworks.com/products/simulink.html",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.mathworks.com/products/simulink.html"
+    },
+    {
+      "id": "mathematica",
+      "title": "Mathematica",
+      "file": "src/assets/tech-logos/mathematica.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：wolframmathematica",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "maple",
+      "title": "Maple",
+      "file": "src/assets/tech-logos/maple.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.maplesoft.com/products/Maple/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.maplesoft.com/products/Maple/"
+    },
+    {
+      "id": "lingo",
+      "title": "Lingo",
+      "file": "src/assets/tech-logos/lingo.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.lindo.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.lindo.com/"
+    },
+    {
+      "id": "spss",
+      "title": "SPSS",
+      "file": "src/assets/tech-logos/spss.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：spss",
+      "license": "MIT"
+    },
+    {
+      "id": "stata",
+      "title": "Stata",
+      "file": "src/assets/tech-logos/stata.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.stata.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.stata.com/"
+    },
+    {
+      "id": "sas",
+      "title": "SAS",
+      "file": "src/assets/tech-logos/sas.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-sas",
+      "license": "MIT"
+    },
+    {
+      "id": "eviews",
+      "title": "EViews",
+      "file": "src/assets/tech-logos/eviews.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.eviews.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.eviews.com/"
+    },
+    {
+      "id": "origin",
+      "title": "Origin",
+      "file": "src/assets/tech-logos/origin.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.originlab.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.originlab.com/"
+    },
+    {
+      "id": "minitab",
+      "title": "Minitab",
+      "file": "src/assets/tech-logos/minitab.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：minitab",
+      "license": "MIT"
+    },
+    {
+      "id": "gurobi",
+      "title": "Gurobi",
+      "file": "src/assets/tech-logos/gurobi.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：gurobi",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "cubase",
+      "title": "Cubase",
+      "file": "src/assets/tech-logos/cubase.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：steinberg",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "logic-pro",
+      "title": "Logic Pro",
+      "file": "src/assets/tech-logos/logic-pro.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.apple.com/logic-pro/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.apple.com/logic-pro/"
+    },
+    {
+      "id": "fl-studio",
+      "title": "FL Studio",
+      "file": "src/assets/tech-logos/fl-studio.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.image-line.com/fl-studio/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.image-line.com/fl-studio/"
+    },
+    {
+      "id": "ableton",
+      "title": "Ableton Live",
+      "file": "src/assets/tech-logos/ableton.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "skill-icons（@iconify-json/skill-icons）：ableton-light",
+      "license": "MIT"
+    },
+    {
+      "id": "pro-tools",
+      "title": "Pro Tools",
+      "file": "src/assets/tech-logos/pro-tools.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：protools",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "musescore",
+      "title": "MuseScore",
+      "file": "src/assets/tech-logos/musescore.png",
+      "kind": "官网取来",
+      "source": "官网：https://musescore.org/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://musescore.org/"
+    },
+    {
+      "id": "sibelius",
+      "title": "Sibelius",
+      "file": "src/assets/tech-logos/sibelius.svg",
+      "kind": "官网取来",
+      "source": "官网：https://www.avid.com/sibelius",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.avid.com/sibelius"
+    },
+    {
+      "id": "word",
+      "title": "Word",
+      "file": "src/assets/tech-logos/word.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-word",
+      "license": "MIT"
+    },
+    {
+      "id": "excel",
+      "title": "Excel",
+      "file": "src/assets/tech-logos/excel.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-excel",
+      "license": "MIT"
+    },
+    {
+      "id": "powerpoint",
+      "title": "PowerPoint",
+      "file": "src/assets/tech-logos/powerpoint.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "vscode-icons（@iconify-json/vscode-icons）：file-type-powerpoint",
+      "license": "MIT"
+    },
+    {
+      "id": "visio",
+      "title": "Visio",
+      "file": "src/assets/tech-logos/visio.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：microsoft-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "wps",
+      "title": "WPS",
+      "file": "src/assets/tech-logos/wps.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.wps.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.wps.cn/"
+    },
+    {
+      "id": "xmind",
+      "title": "XMind",
+      "file": "src/assets/tech-logos/xmind.png",
+      "kind": "官网取来",
+      "source": "官网：https://xmind.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://xmind.cn/"
+    },
+    {
+      "id": "latex",
+      "title": "LaTeX",
+      "file": "src/assets/tech-logos/latex.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "Devicon（@iconify-json/devicon）：latex",
+      "license": "MIT"
+    },
+    {
+      "id": "overleaf",
+      "title": "Overleaf",
+      "file": "src/assets/tech-logos/overleaf.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：overleaf",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "markdown",
+      "title": "Markdown",
+      "file": "src/assets/tech-logos/markdown.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：markdown",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "typora",
+      "title": "Typora",
+      "file": "src/assets/tech-logos/typora.png",
+      "kind": "官网取来",
+      "source": "官网：https://typora.io/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://typora.io/"
+    },
+    {
+      "id": "notion",
+      "title": "Notion",
+      "file": "src/assets/tech-logos/notion.svg",
+      "kind": "官方彩色（开放许可图标包）",
+      "source": "gilbarbara/logos（@iconify-json/logos）：notion-icon",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "zotero",
+      "title": "Zotero",
+      "file": "src/assets/tech-logos/zotero.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：zotero",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "wechat",
+      "title": "微信",
+      "file": "src/assets/tech-logos/wechat.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：wechat",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "wechat-pay",
+      "title": "微信支付",
+      "file": "src/assets/tech-logos/wechat-pay.png",
+      "kind": "官网取来",
+      "source": "官网：https://pay.weixin.qq.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://pay.weixin.qq.com/"
+    },
+    {
+      "id": "alipay",
+      "title": "支付宝",
+      "file": "src/assets/tech-logos/alipay.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：alipay",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "qq",
+      "title": "QQ",
+      "file": "src/assets/tech-logos/qq.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：qq",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "amap",
+      "title": "高德地图",
+      "file": "src/assets/tech-logos/amap.png",
+      "kind": "官网取来",
+      "source": "官网：https://lbs.amap.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://lbs.amap.com/"
+    },
+    {
+      "id": "baidu-map",
+      "title": "百度地图",
+      "file": "src/assets/tech-logos/baidu-map.png",
+      "kind": "官网取来",
+      "source": "官网：https://lbsyun.baidu.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://lbsyun.baidu.com/"
+    },
+    {
+      "id": "baidu",
+      "title": "百度",
+      "file": "src/assets/tech-logos/baidu.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：baidu",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "aliyun",
+      "title": "阿里云",
+      "file": "src/assets/tech-logos/aliyun.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：alibabacloud",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "tencent-cloud",
+      "title": "腾讯云",
+      "file": "src/assets/tech-logos/tencent-cloud.png",
+      "kind": "官网取来",
+      "source": "官网：https://cloud.tencent.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://cloud.tencent.com/"
+    },
+    {
+      "id": "huawei",
+      "title": "华为",
+      "file": "src/assets/tech-logos/huawei.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：huawei",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "harmonyos",
+      "title": "HarmonyOS",
+      "file": "src/assets/tech-logos/harmonyos.svg",
+      "kind": "官方单色（开放许可图标包）",
+      "source": "Simple Icons（simple-icons）：harmonyos",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "dingtalk",
+      "title": "钉钉",
+      "file": "src/assets/tech-logos/dingtalk.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.dingtalk.com/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.dingtalk.com/"
+    },
+    {
+      "id": "feishu",
+      "title": "飞书",
+      "file": "src/assets/tech-logos/feishu.png",
+      "kind": "官网取来",
+      "source": "官网：https://www.feishu.cn/",
+      "license": "商标归权利人所有，仅作指示性使用（标明这个软件 / 技术）",
+      "url": "https://www.feishu.cn/"
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,1728 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.55 0.13 158);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.72 0.15 75);
+  --warning-foreground: oklch(0.205 0 0);
+  /* 颜色规矩（用户 10-16）：主色调（按钮、导航、文字、底色）仍是黑白灰；颜色只拿来区分——收藏红、成功绿 / 警告黄 / 错误红、
+     状态小标签浅底同色字（components/ui/badge.tsx）、品牌 logo 带品牌色（components/TechLogo.tsx）。组件里不写死十六进制，用这里的变量。 */
+  --favorite: oklch(0.63 0.22 16);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  /* 链接色：2026-10-15 用户定改黑白（以前是蓝），和正文同色，真正的链接靠细下划线认（见下面 a.text-link） */
+  --link: oklch(0.205 0 0);
+  /* 点缀色（用户 12-06：“小图标也可以加一点颜色有点区分度……不要破坏高级感”）。只给小图标与它身后的浅底方块用，
+     按“类别 / 含义”分配、同一类全站同一个色，对照表在 lib/tones.ts（工具分类、文件类型、论文环节、状态、高级版）。
+     主按钮、正文、页面与大卡片底色不用这些色；不铺大面积、不做渐变。
+     --tint-*：图标前景（白底上对比 >= 3:1）；--tint-*-soft：图标身后的浅底（亮色约 12%、暗色约 16%）。 */
+  --tint-blue: oklch(0.58 0.14 252);
+  --tint-indigo: oklch(0.54 0.15 277);
+  --tint-purple: oklch(0.56 0.15 305);
+  --tint-pink: oklch(0.6 0.16 352);
+  --tint-red: oklch(0.58 0.17 25);
+  --tint-orange: oklch(0.62 0.15 50);
+  --tint-yellow: oklch(0.62 0.125 78);
+  --tint-green: oklch(0.58 0.12 155);
+  --tint-teal: oklch(0.58 0.1 200);
+  --tint-gray: oklch(0.55 0 0);
+  --tint-soft-mix: 12%;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.269 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --success: oklch(0.7 0.14 158);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.79 0.15 75);
+  --warning-foreground: oklch(0.145 0 0);
+  --favorite: oklch(0.7 0.19 16);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.556 0 0);
+  --link: oklch(0.985 0 0);
+  /* 点缀色暗色：提亮、略降饱和，浅底加到约 16% 才看得出 */
+  --tint-blue: oklch(0.76 0.11 252);
+  --tint-indigo: oklch(0.74 0.12 277);
+  --tint-purple: oklch(0.76 0.12 305);
+  --tint-pink: oklch(0.78 0.12 352);
+  --tint-red: oklch(0.74 0.13 25);
+  --tint-orange: oklch(0.79 0.12 58);
+  --tint-yellow: oklch(0.84 0.11 88);
+  --tint-green: oklch(0.77 0.11 155);
+  --tint-teal: oklch(0.78 0.09 200);
+  --tint-gray: oklch(0.72 0 0);
+  --tint-soft-mix: 16%;
+}
+
+/* 浅底跟着上面的前景色算（亮暗各自的 --tint-* 与 --tint-soft-mix） */
+:root, .dark {
+  --tint-blue-soft: color-mix(in oklch, var(--tint-blue) var(--tint-soft-mix), transparent);
+  --tint-indigo-soft: color-mix(in oklch, var(--tint-indigo) var(--tint-soft-mix), transparent);
+  --tint-purple-soft: color-mix(in oklch, var(--tint-purple) var(--tint-soft-mix), transparent);
+  --tint-pink-soft: color-mix(in oklch, var(--tint-pink) var(--tint-soft-mix), transparent);
+  --tint-red-soft: color-mix(in oklch, var(--tint-red) var(--tint-soft-mix), transparent);
+  --tint-orange-soft: color-mix(in oklch, var(--tint-orange) var(--tint-soft-mix), transparent);
+  --tint-yellow-soft: color-mix(in oklch, var(--tint-yellow) var(--tint-soft-mix), transparent);
+  --tint-green-soft: color-mix(in oklch, var(--tint-green) var(--tint-soft-mix), transparent);
+  --tint-teal-soft: color-mix(in oklch, var(--tint-teal) var(--tint-soft-mix), transparent);
+  --tint-gray-soft: color-mix(in oklch, var(--tint-gray) var(--tint-soft-mix), transparent);
+}
+
+
+/* ── 字号、圆角、阴影的档位（2026-12 系统整理第②期“收拢”）─────────────────────────────────────────
+   以前散写了 28 种字号任意值（text-[13px] 就 500 多处，正文在 12 / 12.5 / 13 / 13.5 / 14 / 15px 之间游走）、
+   12 种圆角任意值、30 种阴影任意值（几乎每处一个新值）。现在只用下面这些档；webapp/scripts/check-design-tokens.py 拦新的散写，
+   cn() 认这些名字是在 lib/utils.ts 里登记的（新加档位两边都要加）。
+   字号档只定字号、不带行高（行高照旧继承正文的 1.7，要紧凑就配 leading-*）——和以前的 text-[13px] 一模一样，换过来不跳行高。
+   Tailwind 自带的 text-xs / sm / base / lg / xl / 2xl 照旧能用，它们自带紧行高，适合一行的小标签、按钮。
+
+   字号                      用在                                          原来的写法归并
+   text-micro       10px     缩略图上的扩展名角标、极小的计数                 8 / 9 / 10 / 10.5px
+   text-2xs         11px     表头、徽标、元信息                              11px
+   text-caption     12px     辅助说明、标签                                  11.5 / 12 / 12.5px
+   text-body-sm     13px     表单、卡片内正文、管理端表格（全站最常用）         13 / 13.5px
+   text-body        14px     默认正文                                        14 / 14.5px
+   text-body-lg     15px     卡片标题、输入框大号                            15px
+   text-lead        16px     手机上的大输入框（不到 16px iPhone 会放大页面）    16px
+   text-title       17px     区块标题、弹窗标题                              17px
+   text-heading     20px     小节大标题                                      19 / 22px
+   text-heading-lg  24px     页标题（手机）                                  24 / 26px
+   text-display-sm  28px     页标题、门面页标题（手机）                       28 / 30px / 1.75rem
+   text-display     32px     门面页标题                                      32 / 34px / 2.1rem
+   text-display-lg  40px     门面页主视觉、金额大字                           40 / 44px / 2.5rem
+
+   圆角：xs 4（色块、标记）· sm 6 · md 8 · lg 10（小方块图标、分段按钮）· xl 14（卡片）· 2xl 16（大卡片、弹窗）·
+         panel 20（成品 / 毕设门面的大卡、视频框）· 3xl 24 · full（按钮、标签）。原来的 1/3/4/5px→xs，9/10px→lg，14/15px→xl，
+         20/22px→panel，28px→3xl。
+   阴影：shadow-xs / shadow-sm（控件、白底二维码）· shadow-card（静止就有厚度的大卡，同 .field-lift）· shadow-float（悬浮的小件、
+         悬停抬起）· shadow-hero（门面页的插画物件、视频框、放大镜）；另有 index.css 的 .surface-shadow / .card-lift / .field-lift。
+         描边、吸附列分隔、聚光遮罩、品牌按钮这类功能性的 shadow-[…] 不是投影，照写（脚本里有名单）。 */
+@theme {
+  --text-micro: 10px;
+  --text-2xs: 11px;
+  --text-caption: 12px;
+  --text-body-sm: 13px;
+  --text-body: 14px;
+  --text-body-lg: 15px;
+  --text-lead: 16px;
+  --text-title: 17px;
+  --text-heading: 20px;
+  --text-heading-lg: 24px;
+  --text-display-sm: 28px;
+  --text-display: 32px;
+  --text-display-lg: 40px;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.2);
+  --shadow-float: 0 12px 32px -16px rgb(0 0 0 / 0.35);
+  --shadow-hero: 0 24px 60px -24px rgb(0 0 0 / 0.45);
+}
+
+@theme inline {
+  --radius-xs: 4px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-panel: 20px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-favorite: var(--favorite);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-link: var(--link);
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-blue-soft: var(--tint-blue-soft);
+  --color-tint-indigo: var(--tint-indigo);
+  --color-tint-indigo-soft: var(--tint-indigo-soft);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-purple-soft: var(--tint-purple-soft);
+  --color-tint-pink: var(--tint-pink);
+  --color-tint-pink-soft: var(--tint-pink-soft);
+  --color-tint-red: var(--tint-red);
+  --color-tint-red-soft: var(--tint-red-soft);
+  --color-tint-orange: var(--tint-orange);
+  --color-tint-orange-soft: var(--tint-orange-soft);
+  --color-tint-yellow: var(--tint-yellow);
+  --color-tint-yellow-soft: var(--tint-yellow-soft);
+  --color-tint-green: var(--tint-green);
+  --color-tint-green-soft: var(--tint-green-soft);
+  --color-tint-teal: var(--tint-teal);
+  --color-tint-teal-soft: var(--tint-teal-soft);
+  --color-tint-gray: var(--tint-gray);
+  --color-tint-gray-soft: var(--tint-gray-soft);
+
+  /* 中文优先的字体栈：英文字距用 Geist，中文交给系统里那几款正经黑体。
+     漏掉中文字体的话，Windows 上会掉到宋体，整个界面立刻显得很旧。 */
+  /* 苹方排第一：Mac / iPhone 上整站（含英文数字）都是苹方，和苹果官网一个观感。
+     苹方是苹果的私有字体，不能打包进网站给 Windows 用；Windows 上英文数字走 Geist，
+     中文依次退到 HarmonyOS Sans / 微软雅黑。 */
+  --font-sans: "PingFang SC", "Geist Variable", "HarmonyOS Sans SC",
+    "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    /* 中文正文行距要比英文松，13px 行高在中文里挤得难读 */
+    line-height: 1.7;
+  }
+  /* 折行（10-16 用户：“这种挤到第二行的感觉就很不好……系统好多的地方都有这种感觉”）。不支持的浏览器照常折行。
+     - 只写 text-wrap-style（怎么断），不写 text-wrap 简写：简写会连 text-wrap-mode 一起重置成“可以折”，
+       外层写了 whitespace-nowrap 的（表格里的“354 万 token”、金额下面的“平台 ¥179.00 · ×1.5”）里面的 p 又被折成两行；
+     - 全站默认 pretty（会继承，div / span 写的说明也管得到）：最后一行不只剩一两个字；
+     - 中文的 pretty 只保证最后一行至少三个字，“……留着。”“……联系客服。”照样单独一行。标题、居中的字、表格格子、
+       列表项、灰字说明、小字这些短文字改用 balance：六行以内各行长短匀开，最后一行不会只剩几个字（超过六行的长段落浏览器按普通折行）；
+     - 正在编辑的文字不跟着重排。 */
+  body {
+    text-wrap-style: pretty;
+  }
+  h1, h2, h3, h4, h5, h6, [data-slot="dialog-title"], [data-slot="card-title"], [data-slot="card-description"],
+  .text-center, li, td, th, dt, dd, label, figcaption, .text-muted-foreground, .text-xs {
+    text-wrap-style: balance;
+  }
+  textarea, [contenteditable="true"] {
+    text-wrap-style: auto;
+  }
+  /* 长文（法律页、帮助正文）里的列表项照段落的折法（pretty）：balance 在长条目上会让右边参差不齐 */
+  article li, .prose li {
+    text-wrap-style: pretty;
+  }
+  /* 网格里的格子可以比里面最长那行不折的字窄（min-width: 0）：手机上“grid sm:grid-cols-2”这种在小屏没写列模板的网格，
+     那一列会按格子里最长的不折行文字撑开——学校名（truncate）、工单标题、文件夹名一长，整页就能横着滑
+     （10-16 折行体检：我的论文、后台工单、文件库等）。写了 min-w-* 的照旧以它为准 */
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+/* ── 首页动效 ────────────────────────────────────────────────────────────────
+   规矩只有三条：只动 transform/opacity；由 Reveal 在元素进入视野时给外层加上
+   .anim-on，动画才开始（所以 .a-* 只能用在 Reveal 里面）；系统关掉动效时一律
+   直接显示。--d 是每个元素自己的延迟，用来做"一行一行出来"的节奏。 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes caret {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.a-rise, .a-pop, .a-grow, .a-grow-y { opacity: 0; }
+.anim-on .a-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-on .a-pop {
+  animation: pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-on .a-grow {
+  opacity: 1;
+  transform-origin: left center;
+  animation: grow-x 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.anim-on .a-grow-y {
+  opacity: 1;
+  transform-origin: center bottom;
+  animation: grow-y 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+.a-caret { animation: caret 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-rise, .a-pop, .a-grow, .a-grow-y {
+    opacity: 1;
+    animation: none !important;
+    transform: none !important;
+  }
+  .a-caret { animation: none !important; }
+}
+
+/* ── SVG 插画的动画：线条"画"出来、小物件轻轻浮动 ─────────────────────────── */
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.art-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+}
+.anim-on .art-draw {
+  animation: draw-line 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+/* 虚线沿着线一直往前流：dashoffset 每 1.6 秒走一个周期 */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -36; }
+}
+.art-flow {
+  opacity: 0;
+  stroke-dashoffset: 0;
+}
+.anim-on .art-flow {
+  opacity: 0.9;
+  animation: flow-dash 1.6s linear infinite;
+  animation-delay: var(--d, 0ms);
+  transition: opacity 0.6s ease var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-flow { opacity: 0 !important; animation: none !important; }
+}
+.art-float {
+  animation: floaty 5s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-draw { stroke-dashoffset: 0; animation: none !important; }
+  .art-float { animation: none !important; }
+}
+
+/* ── 首屏动态背景（components/ParticleField.tsx）：整块是一个 WebGL 着色器（地平线光弧、颗粒、底部渐隐都在显卡上算），
+   这里不再叠 CSS 模糊柔光和混合模式颗粒——那两层在滚动时反复重算，是 10-15 "上下滑动很卡"的原因。
+   .pf-static 只给不支持 WebGL 的浏览器：一张静态的柔和渐变（紫到杏两团很淡的光），底部同样渐隐到透明 */
+.pf-static {
+  background:
+    radial-gradient(70% 16% at 30% 62%, oklch(0.72 0.12 290 / 0.22), transparent 70%),
+    radial-gradient(70% 16% at 70% 62%, oklch(0.8 0.1 55 / 0.22), transparent 70%);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+}
+.dark .pf-static {
+  background:
+    radial-gradient(70% 16% at 30% 62%, oklch(0.5 0.14 290 / 0.35), transparent 70%),
+    radial-gradient(70% 16% at 70% 62%, oklch(0.65 0.11 55 / 0.3), transparent 70%);
+}
+
+/* 首屏背后两团柔和的渐变：首页、登录注册这一组页面和邀请好友相关的页面用。10-15 用户先定去掉，同日又要“首页的颜色加回来，不要完全黑白的”“登录页也加回来” */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 20% 10%, oklch(0.93 0.05 250 / 0.7), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, oklch(0.94 0.05 160 / 0.6), transparent 70%);
+}
+.dark .hero-glow {
+  background:
+    radial-gradient(60% 50% at 20% 10%, oklch(0.35 0.08 250 / 0.5), transparent 70%),
+    radial-gradient(50% 45% at 85% 20%, oklch(0.35 0.07 160 / 0.4), transparent 70%);
+}
+
+/* ── 阴影只有三档（2026-10-20 门户整理）：以前二十来处各写各的 shadow-[…]，深浅、扩散、悬停描边各不相同 ──────────────
+   - .surface-shadow  静止就有一点厚度的面：Surface、Card、一键全出结果卡、单元对话、段落改写的稿纸；深色主题不投影（靠描边分层）；
+   - .card-lift       可以点的卡片（我的论文、个人中心的数字卡、模板卡、成为代理的方式卡）：静止只有发丝线，悬停描边深一档、
+                      投一道大而淡的影（苹果式：不是一块浮起的板）；系统关了动效就不过渡；
+   - .field-lift      首屏那种唯一的大输入框（论文生成的题目框）：静止一道很淡的影，聚焦时描边加深、影子略深。
+   首页、邀请页里画出来的示意物件（论文窗口、海报、手机）是插画，照旧自己定。 */
+@layer components {
+  .surface-shadow { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -16px rgb(0 0 0 / 0.12); }
+  .dark .surface-shadow { box-shadow: none; }
+  .card-lift {
+    transition: border-color 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+  }
+  .card-lift:hover {
+    border-color: color-mix(in oklch, var(--foreground) 20%, var(--border));
+    box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.25);
+  }
+  .dark .card-lift:hover { box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.6); }
+  .field-lift {
+    transition: border-color 0.3s var(--ease-apple), box-shadow 0.3s var(--ease-apple);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.18);
+  }
+  .field-lift:focus-within {
+    border-color: color-mix(in oklch, var(--foreground) 30%, var(--border));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 16px 40px -16px rgb(0 0 0 / 0.28);
+  }
+  .dark .field-lift, .dark .field-lift:focus-within { box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .card-lift, .field-lift { transition: none; }
+  }
+}
+
+/* ── 液态玻璃：半透明 + 模糊 + 一圈亮边。导航条、下拉、提示卡都用它 ─────────── */
+.glass {
+  /* 白底上也要看得出是玻璃：底色更透，叠一层自上而下的高光，边缘一圈亮边 */
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 0.55), oklch(1 0 0 / 0.18)),
+    oklch(1 0 0 / 0.28);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  border: 1px solid oklch(1 0 0 / 0.7);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.85), inset 0 -1px 0 oklch(0 0 0 / 0.03), 0 1px 3px oklch(0 0 0 / 0.07);
+}
+/* 浮层版：更实一点，底下的内容不许透出来影响阅读；模糊只留一点"厚度感" */
+.glass-panel {
+  background: oklch(1 0 0 / 0.96);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid oklch(0 0 0 / 0.06);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.9), 0 12px 40px -12px oklch(0 0 0 / 0.25);
+}
+.dark .glass-panel {
+  background: oklch(0.22 0 0 / 0.96);
+  border-color: oklch(1 0 0 / 0.1);
+}
+/* 浮层打开时罩住整页的那层：把后面的内容轻轻模糊掉，注意力留在面板上 */
+.glass-scrim {
+  background: oklch(1 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: fade-in 0.25s ease-out both;
+}
+.dark .glass-scrim { background: oklch(0 0 0 / 0.4); }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.dark .glass {
+  background:
+    linear-gradient(180deg, oklch(1 0 0 / 0.08), oklch(1 0 0 / 0.02)),
+    oklch(0.25 0 0 / 0.45);
+  border-color: oklch(1 0 0 / 0.12);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.08), 0 1px 3px oklch(0 0 0 / 0.4);
+}
+/* ── 磨砂（苹果菜单那种）：.glass-menu ─────────────────────────────────────────────────────────────
+   用户 2026-10-10：“我喜欢苹果的那种磨砂玻璃的感觉”。站内的磨砂材质只在这里定，各处只用类、不各写一套：
+   - .glass-menu   下拉菜单、弹出层、分段控件的轨道（顶栏一级目录）、右下角客服悬浮按钮。
+                   背后的东西被模糊到不影响读字、但透得出颜色和明暗（macOS 菜单 / apple.com 导航的质感）；
+   - .glass-panel  放大段文字的弹窗、表单浮层：更实（96%），读长文不受背后内容干扰；
+   - .glass        老的半透明玻璃（提示卡、小按钮、左栏滑块）；.glass-scrim 是浮层打开时罩住整页的那层。
+   数值：浅色 rgb(250 250 250 / 0.78)、深色 rgb(30 30 30 / 0.78)，blur(30px) saturate(180%)，发丝线描边、顶上一道 1px 内高光、
+   柔和的大投影。不透明度按“最花的背景上也读得清”定：参考值 0.72 / 0.68 压在大块黑字或白图上时，灰色说明字的对比度掉到 3:1
+   上下，0.78 加上下面这条灰字加深，最坏情况也在 4.5:1 以上。
+   菜单里的灰字（muted-foreground）在磨砂上就地加深一档（苹果叫 vibrancy 的那一层：次要文字跟着材质调），还是同一个颜色变量，
+   不是新颜色。
+   注意：backdrop-filter 只能“透过”到最近一个自己也带 filter / backdrop-filter / opacity 的祖先为止（Backdrop Root）。
+   放进带模糊的容器（比如顶栏）里的磨砂，模糊不到容器外面的页面——那时背后的字会原样透出来。所以顶栏、分段控件的轨道
+   都把模糊放在一层垫底的兄弟元素上（AppShell 的顶栏底、lib/segmented.ts 的 SEGMENT_TRACK），自己不带 backdrop-filter。 */
+.glass-menu {
+  --muted-foreground: oklch(0.48 0 0);
+  background: rgb(250 250 250 / 0.78);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid oklch(0 0 0 / 0.08);
+  /* 不要“塑料”：描边只是发丝线，阴影大而淡（没有小而黑的那一圈） */
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.6),
+    0 18px 50px -16px oklch(0 0 0 / 0.18);
+}
+.dark .glass-menu {
+  --muted-foreground: oklch(0.78 0 0);
+  background: rgb(30 30 30 / 0.78);
+  border-color: oklch(1 0 0 / 0.1);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.06),
+    0 22px 60px -18px oklch(0 0 0 / 0.55);
+}
+/* 平的一档（顶栏分段控件的轨道）：只要那层淡淡的磨砂底，不要描边、不要阴影、不要高光；灰字也不加深（轨道上未选中的是常规 muted） */
+.glass-menu.glass-flat,
+.dark .glass-menu.glass-flat {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* 不支持 backdrop-filter 的浏览器：磨砂全部回落成近乎不透明的底色，字照样读得清 */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-menu { background: rgb(250 250 250 / 0.97); }
+  .dark .glass-menu { background: rgb(30 30 30 / 0.97); }
+  .glass { background: oklch(0.99 0 0 / 0.96); }
+  .dark .glass { background: oklch(0.22 0 0 / 0.96); }
+  .glass-panel { background: oklch(1 0 0 / 0.99); }
+  .dark .glass-panel { background: oklch(0.22 0 0 / 0.99); }
+  .glass-scrim { background: oklch(1 0 0 / 0.8); }
+  .dark .glass-scrim { background: oklch(0 0 0 / 0.7); }
+}
+
+/* ── 手机底栏（components/MobileTabBar.tsx，2026-10-03）：内容高 56px，再垫 iPhone 底部的安全区 ──────────────
+   页面没写 viewport-fit=cover 时浏览器自己把页面让出安全区，env() 是 0；以后写了，这里自然垫上。
+   有底栏的页面整页往上垫同样的高度（AppShell 加 with-tab-bar）：页脚、最后一张卡不被盖住。768 起没有底栏，也不垫。
+   写成普通样式而不是 Tailwind 的任意值：calc 里夹着 env(safe-area-inset-bottom)，任意值的运算符补空格容易把连字符拆开 */
+.tab-bar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@media (max-width: 47.999rem) {
+  /* 56px 的底栏 + 它顶上那条 1px 的细边 */
+  .with-tab-bar { padding-bottom: calc(3.5rem + 1px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 公告栏换一条用下面的 .step-forward（从右边轻轻进来）。原来的左右滑入（slide-in-left / right）跟着两头的箭头
+   2026-10-06 一起撤了：左边的「‹」被当成“返回”（components/AnnouncementBar.tsx）。 */
+
+/* 弹窗、提示条、卡片入场：轻轻上浮 */
+.announce-in { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .announce-in { animation: none; }
+}
+
+/* 横向轮播条：能滚，但不显示滚动条（下面有圆点指示位置） */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+
+/* docx-preview：页面像一张张纸摆着；内部字体按文档指定，不受站点字体影响 */
+.docx-preview-viewport .docx-wrapper {
+  background: transparent;
+  padding: 0;
+  display: block;
+}
+.docx-preview-viewport section.docx {
+  background: #fff;
+  color: #000;
+  margin: 0 0 12px 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+}
+
+
+/* 绘图工作台的图型卡片（features/diagrams/DiagramKinds.tsx）。
+   黑白主题：卡片底、发丝线描边、单色线条图标；悬停描边深一档、图标变正文色；选中是一层浅灰着色、不描边（和全站可选格子
+   components/ui/choice.tsx 同一抹灰；2026-10-20 以前是正文色 2px 描边）。
+   2026-10-14 以前悬停 / 选中是绿色描边加绿色光晕——绿色只留给“做成了”。悬停时图标里的连线流动、节点轻弹照旧。 */
+.kind-card {
+  --kg-node: var(--card);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  padding: 10px 12px;
+  color: var(--foreground);
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.kind-card-tile { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px 8px 10px; }
+.kind-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklch, var(--foreground) 22%, var(--border));
+  box-shadow: 0 10px 28px -18px oklch(0 0 0 / 0.45);
+}
+.kind-card:active { transform: translateY(0); }
+.kind-card-active, .kind-card-active:hover { border-color: transparent; background: oklch(0 0 0 / 0.06); box-shadow: none; }
+.dark .kind-card-active, .dark .kind-card-active:hover { background: oklch(1 0 0 / 0.10); }
+.kind-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+.kind-card:hover .kind-glyph, .kind-card-active .kind-glyph { color: var(--foreground); background: color-mix(in oklch, var(--foreground) 8%, var(--muted)); }
+.kind-card-tile .kind-glyph { width: 42px; height: 42px; }
+/* 名字：最多两行、按字断行，不截成"思维…"——英文也能换行 */
+.kind-card-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--foreground);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.kind-glyph-sm { width: 22px; height: 22px; border-radius: 6px; }
+.kind-glyph-sm .kg-icon { width: 15px; height: 15px; }
+.kg-icon { width: 26px; height: 26px; overflow: visible; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.kg-node { transform-box: fill-box; transform-origin: center; }
+@keyframes kg-dash { to { stroke-dashoffset: -16; } }
+@keyframes kg-pop { 0% { transform: scale(1); } 45% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.kind-card:hover .kg-icon { transform: scale(1.05); }
+.kind-card:hover .kg-edge { stroke-dasharray: 4 4; animation: kg-dash 0.9s linear infinite; }
+.kind-card:hover .kg-node { animation: kg-pop 0.5s ease both; }
+.kind-card:hover .kg-node:nth-of-type(2) { animation-delay: 0.06s; }
+.kind-card:hover .kg-node:nth-of-type(3) { animation-delay: 0.12s; }
+.kind-card:hover .kg-node:nth-of-type(4) { animation-delay: 0.18s; }
+@media (prefers-reduced-motion: reduce) {
+  .kind-card, .kg-icon, .kind-glyph { transition: none; }
+  .kind-card:hover .kg-edge, .kind-card:hover .kg-node { animation: none; }
+}
+/* 绘图首页「新建图」的图型格子（pages/draw/DrawNew.tsx，2026-11-13）：示例图的格子是白底（和各工具页选图型一样）；
+   画布图型没有示例图，格子里放大一号的手绘小图标，悬停时连线流动、节点轻弹，和上面的图型卡片同一套动效 */
+.draw-tile { --kg-node: var(--card); }
+.draw-tile:hover .kg-icon { transform: scale(1.05); }
+.draw-tile:hover .kg-edge { stroke-dasharray: 4 4; animation: kg-dash 0.9s linear infinite; }
+.draw-tile:hover .kg-node { animation: kg-pop 0.5s ease both; }
+.draw-tile:hover .kind-glyph { color: var(--foreground); }
+.kind-glyph-lg { width: 64px; height: 64px; border-radius: 16px; background: transparent; }
+.kind-glyph-lg .kg-icon { width: 44px; height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .draw-tile:hover .kg-edge, .draw-tile:hover .kg-node { animation: none; }
+  .draw-tile:hover .kg-icon { transform: none; }
+}
+
+/* 画布加载态：不露 draw.io 自带的英文启动页，用一枚线条图标自己动起来 */
+.canvas-loading-glyph { width: 64px; height: 64px; border-radius: 16px; background: var(--muted); color: var(--muted-foreground); }
+.canvas-loading-glyph .kg-icon { width: 40px; height: 40px; }
+.canvas-loading .kg-edge { stroke-dasharray: 4 4; animation: kg-dash 0.9s linear infinite; }
+.canvas-loading .kg-node { animation: kg-pop 1.6s ease-in-out infinite; }
+.canvas-loading .kg-node:nth-of-type(2) { animation-delay: 0.2s; }
+.canvas-loading .kg-node:nth-of-type(3) { animation-delay: 0.4s; }
+.canvas-loading > span { animation: fade-in 0.6s ease both; }
+
+/* 第一次进某个功能页时 ⓘ 外面那圈很轻的呼吸光（components/ui/page-intro.tsx） */
+@keyframes intro-breathe {
+  0%, 100% { opacity: 0.25; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.15); }
+}
+
+/* ── 修改面板（features/project/revision）的动效 ────────────────────────────────
+   只动 transform / opacity / 阴影；系统关掉动效时一律直接显示（见最后的 reduced-motion）。
+   rv-drop  文件落进识别区：从上方落下、轻轻回弹
+   rv-scan  识别中：一道扫描线从上往下反复扫过文件卡
+   rv-fly   识别结果逐条飞入清单（--d 是每条自己的延迟）
+   rv-out   删掉一条：往左淡出
+   rv-nudge 没填"怎么改"的条目被点名：外圈闪两下
+   rv-sweep 改稿时稿子缩略图上一道高亮带从上往下扫（没有逐段进度时的节奏动画）
+   rv-row   稿子缩略图上正在改的那一行轻轻呼吸 */
+@keyframes rv-drop {
+  0% { opacity: 0; transform: translateY(-28px) scale(0.9) rotate(-4deg); }
+  60% { opacity: 1; transform: translateY(4px) scale(1.02) rotate(1deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes rv-scan {
+  0% { transform: translateY(-120%); }
+  100% { transform: translateY(320%); }
+}
+@keyframes rv-fly {
+  from { opacity: 0; transform: translate(28px, 10px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rv-out {
+  to { opacity: 0; transform: translateX(-16px) scale(0.97); }
+}
+@keyframes rv-nudge {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--warning) 0%, transparent); }
+  30%, 70% { box-shadow: 0 0 0 4px color-mix(in oklch, var(--warning) 45%, transparent); }
+}
+@keyframes rv-sweep {
+  0% { transform: translateY(-100%); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateY(560%); opacity: 0; }
+}
+@keyframes rv-row {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.rv-drop { animation: rv-drop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.rv-scan { animation: rv-scan 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.rv-fly { animation: rv-fly 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+.rv-out { animation: rv-out 0.22s ease-in forwards; }
+.rv-nudge { animation: rv-nudge 0.9s ease-in-out 2; }
+.rv-sweep { animation: rv-sweep 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.rv-row { animation: rv-row 1.2s ease-in-out infinite; }
+/* 改完了：对勾弹一下（复用首页的 pop） */
+.rv-pop { animation: pop 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-drop, .rv-fly, .rv-out, .rv-nudge, .rv-row, .rv-pop { animation: none !important; }
+  .rv-out { opacity: 0; }
+  /* 扫描线 / 扫过的高亮带停下来只是一道静止的亮条，干脆不画 */
+  .rv-scan, .rv-sweep { animation: none !important; opacity: 0 !important; }
+}
+
+/* 不定进度：没有真实百分比时，一小段在轨道里来回流动，不编数字。进度条本身（轨道、填充、高度）在文件末尾「加载与等待」那一节 */
+@keyframes progress-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}
+
+/* ── 苹果风格的简洁动效（用户 2026-09-30："适度的在写论文的过程加一点动画，比如转场、切换到对话模式、对话模式在思考的时候"）──
+   一套缓动、一套时长：出现 260–320ms 轻微上浮淡入，切换 240ms；按下轻微回弹；系统里关掉动效时一律静止。 */
+:root {
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple-inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes view-enter {
+  from { opacity: 0; transform: translateY(8px) scale(0.996); }
+  to { opacity: 1; transform: none; }
+}
+/* 换视图（环节 / 时间线 / 对话）、换环节、向导换一步 */
+.view-enter { animation: view-enter 320ms var(--ease-apple) both; }
+@keyframes step-forward {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes step-back {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+.step-forward { animation: step-forward 300ms var(--ease-apple) both; }
+.step-back { animation: step-back 300ms var(--ease-apple) both; }
+/* 对话里新冒出来的一条（气泡、卡片、灰字步骤） */
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.bubble-in { animation: bubble-in 260ms var(--ease-apple) both; }
+/* 在想：三个点轮流轻轻跳一下，旁边的字有一道很淡的高光扫过 */
+@keyframes think-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.think-dot { animation: think-dot 1.2s var(--ease-apple-inout) infinite; }
+.think-dot:nth-child(2) { animation-delay: 0.15s; }
+.think-dot:nth-child(3) { animation-delay: 0.3s; }
+@keyframes text-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2s linear infinite;
+}
+/* 完成的对勾轻弹一下 */
+@keyframes check-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.check-pop { animation: check-pop 360ms var(--ease-apple) both; }
+/* 对话里正在往外出字的那一段：末尾一个轻轻呼吸的光标（components/Markdown 的 streaming） */
+@keyframes stream-caret {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.7; }
+}
+.stream-tail > p:last-child::after,
+.stream-tail > :is(ol, ul):last-child > li:last-child > p:last-child::after,
+.stream-tail > blockquote:last-child > p:last-child::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: currentColor;
+  animation: stream-caret 1.1s var(--ease-apple-inout) infinite;
+}
+/* 边做边说的话定下来变成灰字：颜色过渡一下，不突然跳 */
+.settle-fade { transition: color 260ms var(--ease-apple), background-color 260ms var(--ease-apple), opacity 260ms var(--ease-apple); }
+/* 两格之间的连线变绿时从左往右长过去 */
+.line-fill { transform-origin: left center; transition: transform 480ms var(--ease-apple), background-color 300ms; }
+/* 按下去轻微一缩 */
+.press { transition: transform 140ms var(--ease-apple); }
+.press:active { transform: scale(0.97); }
+/* 整屏对话工作台（双入口第 3 期）：呼吸点（不报百分比、不报时长，只说“还在做”：后台任务条、步骤页签、成品页签）、
+   成品更新时页签闪一下、左右之间可拖的中缝（鼠标放上去才显出细线）。关掉系统动效时静止（见下面的 reduce）。 */
+@keyframes breathe { 0%, 100% { opacity: 0.35; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1); } }
+.breathe-dot { display: inline-block; animation: breathe 1.6s var(--ease-apple-inout) infinite; }
+@keyframes tab-flash { 0% { background-color: color-mix(in oklab, var(--foreground) 14%, transparent); } 100% { background-color: transparent; } }
+.tab-flash { animation: tab-flash 1.2s var(--ease-apple) both; }
+.wb-divider { position: relative; width: 12px; flex-shrink: 0; cursor: col-resize; touch-action: none; }
+.wb-divider::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 5.5px; width: 1px; background: transparent; transition: background-color 160ms; }
+.wb-divider:hover::after, .wb-divider[data-dragging]::after { background: var(--border); }
+/* 高级版工作台（第 3 期，2026-12-06，features/workbench）：浮层进场（开通卡、选中菜单、修订条、工具面板）、修订标记（删除线旧文 /
+   底色新文，状态色淡淡一层）、跳到某一段时闪一下、点中的那一段左边一道细线（插图插在它后面）、上锁的小锁开通后缩小淡出、
+   对话预览的磨砂遮罩开通后淡出。全部只动 transform / opacity / 颜色，关掉系统动效时静止。 */
+@keyframes wb-card-in { from { opacity: 0; transform: translateY(6px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes wb-panel-in { from { opacity: 0; transform: translateX(12px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes wb-flash { 0%, 35% { background-color: color-mix(in oklab, var(--foreground) 9%, transparent); } 100% { background-color: transparent; } }
+.wb-block { border-radius: var(--radius-md); transition: background-color 200ms var(--ease-apple), box-shadow 200ms var(--ease-apple); }
+.wb-flash { animation: wb-flash 1.6s var(--ease-apple) both; }
+.wb-cursor { box-shadow: -10px 0 0 -8px var(--foreground); }
+.wb-busy { opacity: 0.55; transition: opacity 240ms var(--ease-apple); }
+.wb-del { color: color-mix(in oklab, var(--destructive) 75%, var(--foreground)); text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--destructive) 60%, transparent); background: color-mix(in oklab, var(--destructive) 7%, transparent); }
+.wb-ins { text-decoration: none; background: color-mix(in oklab, var(--success) 14%, transparent); box-shadow: inset 0 -1.5px 0 color-mix(in oklab, var(--success) 55%, transparent); animation: fade-in 240ms ease-out both; }
+.wb-ins-accepted { background: color-mix(in oklab, var(--success) 9%, transparent); transition: background-color 600ms var(--ease-apple); }
+.wb-lockmark { transition: opacity 320ms var(--ease-apple), transform 320ms var(--ease-apple), width 320ms var(--ease-apple); }
+.wb-lockmark-off { opacity: 0; transform: scale(0.4); width: 0; overflow: hidden; }
+[data-advanced="open"] .wb-veil { opacity: 0; pointer-events: none; }
+.wb-veil { transition: opacity 420ms var(--ease-apple); }
+@media (prefers-reduced-motion: reduce) {
+  .wb-flash, .wb-ins { animation: none !important; }
+  .wb-block, .wb-lockmark, .wb-veil, .wb-busy, .wb-ins-accepted { transition: none; }
+}
+/* 分段选择 / 视图切换的滑块 */
+.slide-thumb { transition: transform 260ms var(--ease-apple), width 260ms var(--ease-apple), height 260ms var(--ease-apple); }
+@media (prefers-reduced-motion: reduce) {
+  .view-enter, .step-forward, .step-back, .bubble-in, .think-dot, .check-pop, .breathe-dot, .tab-flash { animation: none !important; }
+  .text-shimmer { animation: none; background: none; color: var(--muted-foreground); }
+  .line-fill, .slide-thumb, .press, .settle-fade { transition: none; }
+  .stream-tail p::after { animation: none !important; opacity: 0.5; }
+  .press:active { transform: none; }
+}
+
+/* ── 毕设人工对接（pages/capstone/Handoff*）：提交成功的对勾外一圈光晕扩散一次；需求单时间线点亮的节点依次轻弹 ── */
+@keyframes handoff-ring {
+  from { transform: scale(0.7); opacity: 0.45; }
+  to { transform: scale(1.7); opacity: 0; }
+}
+.handoff-ring { animation: handoff-ring 1s var(--ease-apple) 120ms both; }
+@keyframes handoff-node {
+  0% { transform: scale(0.55); }
+  60% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.handoff-node { animation: handoff-node 520ms var(--ease-apple) both; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  .handoff-node { animation: none !important; }
+  .handoff-ring { animation: none !important; opacity: 0; }
+}
+
+/* ── 图形验证弹窗（components/CaptchaDialog.tsx）：点一下冒出带序号的圆点；没点对整张图左右轻轻晃两下 ── */
+@keyframes captcha-pop {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  55% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+.captcha-pop { animation: captcha-pop 280ms var(--ease-apple) both; }
+@keyframes captcha-shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 55% { transform: translateX(-7px); }
+  35%, 75% { transform: translateX(7px); }
+  90% { transform: translateX(-2px); }
+}
+.captcha-shake { animation: captcha-shake 420ms ease-in-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .captcha-pop { animation: none !important; transform: translate(-50%, -50%); }
+  .captcha-shake { animation: none !important; }
+}
+
+/* ── 免费次数用完（features/billing/FreeQuotaDialog.tsx，2026-10-15）：一枚“次数”标记轻轻落下，一圈实线收拢成空，数字从 1 翻到 0 ──
+   用户：“用到数量了自动弹出那种免费次数已用尽的那种动画”。规矩和邀请页一样：元素本身写的就是终态（只剩一圈淡淡的空环、
+   数字是 0）；只有 data-animate 且系统没关动效时才从起始态动到终态，一秒左右放完、只动 transform / opacity。同一个工具一天只放一次
+   （之后再弹不带 data-animate，直接是终态）。 */
+.quota-mark { position: relative; display: grid; width: 64px; height: 64px; place-items: center; }
+.quota-mark-track, .quota-mark-ring { position: absolute; inset: 0; border-radius: 9999px; }
+.quota-mark-track { border: 2px solid color-mix(in oklch, var(--foreground) 12%, transparent); }
+.quota-mark-ring { border: 2.5px solid var(--foreground); opacity: 0; transform: scale(0.5); }
+.quota-mark-digits {
+  position: relative; display: block; height: 32px; overflow: hidden;
+  font-size: 28px; font-weight: 600; line-height: 32px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.quota-mark-from, .quota-mark-to { display: block; height: 32px; }
+.quota-mark-from { position: absolute; inset: 0; opacity: 0; transform: translateY(-100%); }
+@keyframes quota-drop {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes quota-ring-close {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+@keyframes quota-roll-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-100%); }
+}
+@keyframes quota-roll-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quota-mark[data-animate] { animation: quota-drop 420ms var(--ease-apple) both; }
+  .quota-mark[data-animate] .quota-mark-ring { animation: quota-ring-close 680ms var(--ease-apple-inout) 260ms both; }
+  .quota-mark[data-animate] .quota-mark-from { animation: quota-roll-out 480ms var(--ease-apple) 420ms both; }
+  .quota-mark[data-animate] .quota-mark-to { animation: quota-roll-in 480ms var(--ease-apple) 420ms both; }
+}
+
+/* ── 邀请落地页 / 邀请有礼（pages/InviteLandingPage.tsx、InviteHubPage.tsx，features/promoter/motion.ts）────────────
+   用户 2026-10-01："推广能不能做成动画的形式"。规矩：
+   1. 默认就是完整、看得见的终态。只有脚本确认"能动"（有 IntersectionObserver、系统没关动效）才在根节点上标
+      data-motion="on"，这时还没进视野的 [data-reveal] 才先藏起来，进了视野标 data-in 再浮上来——脚本没跑、
+      浏览器太老、关了动效，内容都照常看得见，不会卡在透明里。
+   2. 只动 transform / opacity；缓动用 --ease-apple；--d 是每个元素自己的延迟（一个一个出来的节奏）。
+   3. 区块里的小插画同理：终态写在元素本身，"起始态"只在 [data-motion=on] 且还没 data-in 时生效。 */
+@keyframes inv-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes inv-ring {
+  0% { opacity: 0.5; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.32); }
+}
+@keyframes inv-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(5px); opacity: 1; }
+}
+/* 首屏入场：纯 CSS，不靠脚本（不支持动画就直接是终态） */
+@media (prefers-reduced-motion: no-preference) {
+  .inv-enter { animation: inv-rise 0.9s var(--ease-apple) both; animation-delay: var(--d, 0ms); }
+  .inv-ring { animation: inv-ring 2.6s var(--ease-apple) infinite; animation-delay: 1.2s; }
+  .inv-cue { animation: inv-cue 2.2s var(--ease-apple-inout) infinite; }
+}
+.inv-ring { opacity: 0; }
+
+[data-motion="on"] [data-reveal] {
+  transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple);
+  transition-delay: var(--d, 0ms);
+}
+[data-motion="on"] [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(32px); }
+
+/* 插画元素的过渡（只在能动时挂上） */
+[data-motion="on"] .inv-stage,
+[data-motion="on"] .inv-ref,
+[data-motion="on"] .inv-check,
+[data-motion="on"] .inv-bar,
+[data-motion="on"] .inv-line,
+[data-motion="on"] .inv-slide,
+[data-motion="on"] .inv-step-line {
+  transition: opacity 0.7s var(--ease-apple), transform 0.9s var(--ease-apple);
+  transition-delay: var(--d, 0ms);
+}
+[data-motion="on"] .inv-rail-fill { transition: transform 1.8s var(--ease-apple-inout) 0.15s; }
+.inv-rail-fill, .inv-step-line { transform-origin: left center; }
+.inv-bar { transform-origin: center bottom; }
+.inv-slide { transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--rot, 0deg)); }
+/* 起始态 */
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-stage { opacity: 0.35; transform: scale(0.9); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-rail-fill { transform: scaleX(0); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-ref { opacity: 0; transform: translateX(28px); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-check { opacity: 0; transform: scale(0.4); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-bar { transform: scaleY(0.04); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-line { opacity: 0.4; transform: translateX(var(--x, 14px)) rotate(var(--r, 0deg)); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-slide { transform: translate(0, 18px) rotate(0deg); }
+[data-motion="on"] [data-reveal]:not([data-in]) .inv-step-line { transform: scaleX(0); }
+
+/* 落地页底部吸住的注册条：首屏自己的按钮还在屏幕里时让开，滚下去再浮上来 */
+.inv-cta { transition: transform 0.45s var(--ease-apple), opacity 0.3s ease; }
+.inv-cta[data-away="true"] { transform: translateY(115%); opacity: 0; pointer-events: none; }
+
+/* 渐变的大字：浅色、深色各一套。颜色写十六进制（= oklch(0.55 0.19 255) → oklch(0.6 0.15 165)，深色
+   oklch(0.74 0.14 250) → oklch(0.78 0.14 165)）：认不得 oklch 的老内核（旧版微信）会丢掉整条渐变，
+   剩下 color: transparent，字就看不见了；构建时的压缩也会把"先写一遍兜底"的那一行合并掉，干脆不用 oklch。 */
+.inv-gradient-text {
+  background-image: linear-gradient(90deg, #006edc, #009b69);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dark .inv-gradient-text { background-image: linear-gradient(90deg, #60b0ff, #49d3a1); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* 页面开着时才去系统里关动效：脚本会把所有区块直接标成已出现（motion.ts），这里只把过渡去掉 */
+  [data-motion="on"] [data-reveal], [data-motion="on"] [data-reveal] * { transition: none !important; }
+  .inv-cta { transition: none; }
+}
+
+/* ── 段落改写的阅读区（features/rewrite/DocReader.tsx）──────────────────────────────────────────────
+   每段正文 content-visibility:auto：屏幕外的段不排版不绘制，几万字的论文滚动也不卡（只加在字的那一层：左边的「改这一段」
+   和“已改”圆点在外层，不会被裁掉）。刚改完、从修改记录点过去的那一段淡淡闪一下，克制、不弹跳。 */
+.rw-text { content-visibility: auto; contain-intrinsic-size: auto 1.95em; }
+.rw-flash > .rw-text { animation: rw-flash 1.6s var(--ease-apple) both; }
+@keyframes rw-flash {
+  from { background: oklch(0 0 0 / 0.07); }
+  to { background: transparent; }
+}
+.dark .rw-flash > .rw-text { animation-name: rw-flash-dark; }
+@keyframes rw-flash-dark {
+  from { background: oklch(1 0 0 / 0.1); }
+  to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rw-flash > .rw-text { animation: none; }
+}
+
+/* ── 加载与等待（2026-10-13，用户：“设计、构建、测试各种加载图和动画”）────────────────────────────────────────────
+   分档：短等待（< 1 秒）按钮里一枚活动指示器、列表详情先出骨架；中等待（1–10 秒）指示器 + 一行“在做什么 · 已用几秒”；
+   长等待（> 10 秒）等待卡 LongWait：插画 + 在做什么 + 进度条 + 已用几秒 · 一般要多久 + 小贴士（components/ui/long-wait.tsx）。
+   规矩：只动 transform / opacity（不碰宽高、不引起布局抖动）；缓动只用 --ease-apple / --ease-apple-inout；颜色只引用已有的
+   颜色变量或它们的透明度，深浅色跟着 .dark 自动切；系统关掉动效时一律静止，静止那一帧也要看得懂——指示器留着辐条深浅、
+   不定进度变成一条静止的淡条、插画停在有代表性的一帧。
+   放在 components 层：调用处的 Tailwind 工具类（mt-2、w-20 这些）照样能盖过来。 */
+:root {
+  /* 骨架底色、进度条轨道与填充：都只是正文色的透明度，深浅色自动跟着走 */
+  --skeleton: color-mix(in oklch, var(--foreground) 7%, transparent);
+  --progress-track: color-mix(in oklch, var(--foreground) 10%, transparent);
+  --progress-fill: color-mix(in oklch, var(--foreground) 78%, transparent);
+}
+
+@keyframes spinner-turn { to { transform: rotate(360deg); } }
+@keyframes skeleton-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@layer components {
+  /* 链接和正文同色（--link 改黑白之后）：a 标签和文字按钮上的 text-link 加一条细下划线，认得出是能点的；带“›”箭头、本来就像按钮的照旧 */
+  /* 小控件的点按热区（2026-11-08 门户走查）：字和图标不变大，伪元素把能点的范围往外扩一圈；触屏上再扩到约 40–44px
+     （苹果 HIG 的最小点按尺寸）。TextButton、分段选择、忘记密码这几处早就各自扩了，这里给其余孤零零的小东西共用：
+     ⓘ 说明、页脚的文字链接、首页“立即使用 ›”这类链接、地区切换。挨得很近的一串按钮别用（热区会互相盖住），
+     元素自己已经用了 ::after 的也别用。 */
+  .hit-area { position: relative; }
+  .hit-area::after { content: ""; position: absolute; inset: -6px -4px; }
+  @media (pointer: coarse) {
+    .hit-area::after { inset: -12px -6px; }
+    /* 顶栏（components/AppShell.tsx 的 data-topbar）那一排 32px 高的按钮：触屏上竖向热区补满 56px 的顶栏，横向不扩（挨得近） */
+    :is([data-topbar] > a, [data-topbar] > nav button, [data-topbar] > div > a, [data-topbar] > div > button) { position: relative; }
+    :is([data-topbar] > a, [data-topbar] > nav button, [data-topbar] > div > a, [data-topbar] > div > button)::after {
+      content: ""; position: absolute; inset: -12px 0;
+    }
+  }
+  a.text-link, [data-slot="text-button"].text-link { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in oklab, currentColor 40%, transparent); }
+  a.text-link:hover, [data-slot="text-button"].text-link:hover { text-decoration-color: currentColor; }
+  /* 活动指示器（components/ui/spinner.tsx）：苹果那种 8 根辐条，深浅一圈排好，整枚按 8 格一步一步转（steps，不是平滑旋转）——
+     只动 transform；关掉动效时停住，辐条深浅还在，一眼看得出是“在忙”。 */
+  .spinner { flex-shrink: 0; animation: spinner-turn 0.8s steps(8, end) infinite; }
+
+  /* 按钮的忙碌态（Button / TextButton 的 loading）：有图标的，图标换成同样大小的指示器（宽度不跳）；只有文字的，指示器摆在
+     文字前面、文字照常显示。2026-10-14 以前只有文字的按钮把字藏起来、指示器叠在正中，黑按钮上只剩一枚小转圈，像个空按钮。 */
+  :is([data-slot="button"], [data-slot="text-button"])[data-loading] { cursor: progress; }
+  :is([data-slot="button"], [data-slot="text-button"])[data-loading] > svg:not(.spinner) { display: none; }
+
+  /* 骨架（components/ui/skeleton.tsx）：版面先按真实的样子画出来；底色只有一种（--skeleton），很慢地明暗呼吸 */
+  .skeleton { background-color: var(--skeleton); animation: skeleton-breathe 1.8s var(--ease-apple-inout) infinite; }
+
+  /* 进度条（components/ui/progress-bar.tsx）：全站只有这一种。高 6px（sm 4px），轨道 / 填充两个变量；有真实百分比时填充
+     整条平移过去（translateX，不改宽度），没有就是一小段在轨道里来回流动（不编数字）。 */
+  .progress-track {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--progress-track);
+  }
+  .progress-track[data-size="sm"] { height: 4px; }
+  .progress-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--progress-fill);
+    transform: translateX(calc(var(--progress, 0) * 1% - 100%));
+    transition: transform 700ms var(--ease-apple);
+  }
+  .progress-track[data-tone="warning"] .progress-fill { background: var(--warning); }
+  .progress-track[data-tone="success"] .progress-fill { background: var(--success); }
+  .progress-track[data-tone="danger"] .progress-fill { background: var(--destructive); }
+  .progress-fill.progress-indeterminate {
+    width: 34%;
+    opacity: 0.75;
+    transition: none;
+    animation: progress-indeterminate 1.6s var(--ease-apple-inout) infinite;
+  }
+}
+
+/* 系统关掉动效：指示器、骨架停住；不定进度变成整条静止的淡条（还看得出“在进行”，但不假装走到了哪）。
+   老代码里零散的 animate-pulse / animate-spin 也在这里一并停下（有几处忘了写 motion-reduce）。 */
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .skeleton, .animate-pulse, .animate-spin, .animate-ping, .animate-bounce { animation: none !important; }
+  .progress-fill { transition: none; }
+  .progress-fill.progress-indeterminate { animation: none; transform: none; width: 100%; opacity: 0.35; }
+}
+
+/* ── 加载插画（components/ui/loading-art.tsx）：每类长任务一枚小线条画，单色 currentColor，64–96px ───────────────────────
+   一轮 3.6–4.2 秒（--la-dur），只动 transform / opacity；线条一律 non-scaling-stroke（粗细按屏幕像素算，缩放时圆头不变形）。
+   节奏统一用六个“槽位”：第 k 样东西在第 k 格出现（la-in-0 … la-in-5），出齐了停一会儿，到 84% 一起淡出，再从头来——
+   “一样一样做出来、做完收起来”。每样东西的起始姿态写在 --la-from（la-grow-x 从左往右长、la-grow-y 从下往上长、la-pop 弹出来）。
+   关掉动效：动画全停，元素回到自己的基础样式——基础样式就是“代表帧”（大纲全列出来、表格填满、勾都打上）；
+   要停在半途的几枚（改写停在第三行、幻灯片停在要点页）在基础样式里单独写。 */
+.la { --la-dur: 3.6s; --la-stroke: 2; stroke-width: calc(var(--la-stroke) * 1px); overflow: visible; flex-shrink: 0; }
+.la * { vector-effect: non-scaling-stroke; }
+/* 会缩放、旋转的那几样按自己的外框找转轴；别的元素不改——SVG 的 transform 属性（rotate(60 46 46) 这种）也吃 transform-box，
+   全局改成 fill-box 会把静态的旋转中心挪走 */
+.la-in-0, .la-in-1, .la-in-2, .la-in-3, .la-in-4, .la-in-5, .la-spark, .la-hand { transform-box: fill-box; }
+.la .la-thick { stroke-width: calc(var(--la-stroke) * 1.35px); }
+/* 纸面的底色：默认页面底色；放在插画方块里的用卡片色（白纸摆在浅灰方块上），叠着的纸才挡得住后面的线 */
+.la .la-paper { fill: var(--la-paper, var(--background)); }
+/* 插画方块（LoadingArtTile）：64px 圆角浅底，插画 40px 光学居中；线条比正文浅一档，不抢旁边文字。所有插画同一个方块，
+   轮廓、留白、轻重才一致（有的插画带外框、有的只有几条线） */
+.la-tile {
+  --la-paper: var(--card);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 1.125rem;
+  background: var(--card);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--border) 80%, transparent), 0 1px 2px color-mix(in oklab, var(--foreground) 6%, transparent);
+  color: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+.la-in-0, .la-in-1, .la-in-2, .la-in-3, .la-in-4, .la-in-5 {
+  --la-from: scale(0.6);
+  transform-origin: var(--la-origin, center);
+  animation: var(--la-dur) var(--ease-apple) infinite both;
+}
+.la-in-0 { animation-name: la-in-0; }
+.la-in-1 { animation-name: la-in-1; }
+.la-in-2 { animation-name: la-in-2; }
+.la-in-3 { animation-name: la-in-3; }
+.la-in-4 { animation-name: la-in-4; }
+.la-in-5 { animation-name: la-in-5; }
+.la-grow-x { --la-from: scaleX(0); --la-origin: left center; }
+.la-grow-xc { --la-from: scaleX(0); --la-origin: center; }
+.la-grow-y { --la-from: scaleY(0); --la-origin: center bottom; }
+.la-pop { --la-from: scale(0.3); }
+.la-rise { --la-from: translateY(6px) scale(0.96); }
+@keyframes la-in-0 { 0%, 4% { opacity: 0; transform: var(--la-from); } 14%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes la-in-1 { 0%, 16% { opacity: 0; transform: var(--la-from); } 26%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes la-in-2 { 0%, 28% { opacity: 0; transform: var(--la-from); } 38%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes la-in-3 { 0%, 40% { opacity: 0; transform: var(--la-from); } 50%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes la-in-4 { 0%, 52% { opacity: 0; transform: var(--la-from); } 62%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes la-in-5 { 0%, 64% { opacity: 0; transform: var(--la-from); } 74%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+
+/* 找文献：放大镜在书页上来回找 */
+.la-lens { animation: la-lens 4s var(--ease-apple-inout) infinite; }
+@keyframes la-lens {
+  0%, 100% { transform: none; }
+  25% { transform: translate(4px, -6px); }
+  50% { transform: translate(-18px, -4px); }
+  75% { transform: translate(-20px, 6px); }
+}
+/* 出题：三张候选卡一张张浮上来，挑中一张，旁边一颗小星闪一下 */
+.la-spark { transform-origin: center; animation: la-spark var(--la-dur) var(--ease-apple-inout) infinite; }
+@keyframes la-spark {
+  0%, 30%, 100% { opacity: 0.35; transform: scale(0.6) rotate(0deg); }
+  42% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+  56% { opacity: 1; transform: scale(1) rotate(90deg); }
+}
+/* 写全文：笔沿着一行行写过去（和 la-in-0…3 四格对齐），写完歇一会儿回到开头 */
+.la-pen { animation: la-pen var(--la-dur) linear infinite both; }
+@keyframes la-pen {
+  0% { opacity: 0; transform: translate(-18px, -21px); }
+  4% { opacity: 1; transform: translate(-18px, -21px); }
+  14% { transform: translate(10px, -21px); }
+  16% { transform: translate(-18px, -14px); }
+  26% { transform: translate(10px, -14px); }
+  28% { transform: translate(-18px, -7px); }
+  38% { transform: translate(8px, -7px); }
+  40% { transform: translate(-18px, 0); }
+  50%, 84% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: translate(4px, 3px); }
+}
+/* 答辩 PPT：最前面那页翻过封面、要点、图表三页，下面三个点跟着走；关掉动效时停在要点页 */
+.la-slides { --la-dur: 4.2s; }
+.la-page-a, .la-page-c { opacity: 0; }
+.la-dot-a, .la-dot-c { opacity: 0.3; }
+.la-page-a { animation: la-page-a var(--la-dur) var(--ease-apple) infinite both; }
+.la-page-b { animation: la-page-b var(--la-dur) var(--ease-apple) infinite both; }
+.la-page-c { animation: la-page-c var(--la-dur) var(--ease-apple) infinite both; }
+.la-dot-a { animation: la-dot-a var(--la-dur) var(--ease-apple) infinite both; }
+.la-dot-b { animation: la-dot-b var(--la-dur) var(--ease-apple) infinite both; }
+.la-dot-c { animation: la-dot-c var(--la-dur) var(--ease-apple) infinite both; }
+@keyframes la-page-a { 0% { opacity: 0; transform: translateX(5px); } 6%, 28% { opacity: 1; transform: none; } 34%, 100% { opacity: 0; transform: translateX(-5px); } }
+@keyframes la-page-b { 0%, 33% { opacity: 0; transform: translateX(5px); } 39%, 61% { opacity: 1; transform: none; } 67%, 100% { opacity: 0; transform: translateX(-5px); } }
+@keyframes la-page-c { 0%, 66% { opacity: 0; transform: translateX(5px); } 72%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateX(-5px); } }
+@keyframes la-dot-a { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0.3; } 100% { opacity: 1; } }
+@keyframes la-dot-b { 0%, 30% { opacity: 0.3; } 36%, 63% { opacity: 1; } 69%, 100% { opacity: 0.3; } }
+@keyframes la-dot-c { 0%, 63% { opacity: 0.3; } 69%, 96% { opacity: 1; } 100% { opacity: 0.3; } }
+/* 改写：一道浅色高亮带一行行扫下去，扫过的那行换成新写的；关掉动效时停在第三行（前两行已换） */
+.la-rw-later { opacity: 0; }
+.la-band { animation: la-band var(--la-dur) var(--ease-apple-inout) infinite both; }
+@keyframes la-band {
+  0% { opacity: 0; transform: translateY(-18px); }
+  4%, 14% { opacity: 1; transform: translateY(-18px); }
+  16%, 26% { transform: translateY(-9px); }
+  28%, 38% { transform: none; }
+  40%, 50% { transform: translateY(9px); }
+  52%, 62% { opacity: 1; transform: translateY(18px); }
+  72%, 100% { opacity: 0; transform: translateY(18px); }
+}
+/* 模板识别：一道扫描光从上往下扫过文档，扫到的标题、段落被框出来 */
+.la-beam { animation: la-beam var(--la-dur) var(--ease-apple-inout) infinite both; }
+@keyframes la-beam {
+  0% { opacity: 0; transform: translateY(-24px); }
+  6% { opacity: 1; transform: translateY(-24px); }
+  60% { opacity: 1; transform: translateY(24px); }
+  70%, 100% { opacity: 0; transform: translateY(24px); }
+}
+/* 等付款：二维码旁边的小表，指针一圈圈走 */
+/* 指针组里垫了一个看不见、以表心为圆心的圆：组的外框正好以表心为中心，绕 center 转就是绕表心转（单独一条竖线的外框宽度是 0，转轴会算歪） */
+.la-hand { transform-origin: center; animation: la-hand 4s linear infinite; }
+@keyframes la-hand { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .la, .la * { animation: none !important; }
+}
+
+/* ── 冷启动的品牌页（index.html 里 #root 后面那块 .boot-splash；components/EmbedViews.tsx 的 BrandSplash 用同一套）──────────
+   脚本还没下完时页面不是一片白：入口页 head 里那份样式表（会挡住首次绘制）一到就显示标识，0.6 秒后还没好再淡出一枚活动指示器
+   （快的时候根本看不到指示器，不闪）。纯 CSS：#root 里一有东西（页面起来了）这块就隐藏，不靠脚本。
+   标记本身写着 style="display:none"：样式表还没到（开发环境的样式由脚本注入）时它不露面，不会冒出一枚没样式的大图。
+   代理的站点（嵌入、分站）不出平台的标识：入口页 head 里认出是代理的站点就在 html 上标 data-partner，这里只留指示器；
+   前端部署包构建时（vite.config.ts 的 shellBuild）直接把标识从入口页删掉。 */
+.boot-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: var(--background);
+  color: var(--foreground);
+}
+#root:not(:empty) ~ .boot-splash { display: none !important; }
+[data-partner] .boot-mark { display: none; }
+.brand-splash { display: flex; min-height: 100vh; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 64px 16px; background: var(--background); }
+/* 标识和 src/brand.tsx 的 BrandMark 同一个样子：主色方块，里面的圆点和两道横线用主色上的字色 */
+.boot-mark { color: var(--primary); }
+/* 标识淡入（冷启动页的平台标识、BrandSplash 里代理的标识）；BrandSplash 不能用 .boot-mark——代理站点上 [data-partner] 会把它藏掉 */
+.boot-mark, .splash-in { animation: boot-in 480ms var(--ease-apple) both; }
+.boot-mark .boot-dot { fill: var(--primary-foreground); }
+.boot-mark .boot-lines { stroke: var(--primary-foreground); }
+.boot-mark .boot-dot { transform-box: fill-box; transform-origin: center; animation: boot-breathe 2.4s var(--ease-apple-inout) 480ms infinite; }
+.boot-late { animation: spinner-turn 0.8s steps(8, end) infinite, boot-late 240ms ease-out 600ms both; }
+@keyframes boot-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes boot-breathe {
+  0%, 100% { opacity: 1; transform: none; }
+  50% { opacity: 0.6; transform: scale(0.86); }
+}
+@keyframes boot-late {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot-mark, .splash-in, .boot-mark .boot-dot, .boot-late { animation: none !important; }
+}
+
+/* ── 毕设成品（pages/works/、features/works/，「毕业设计」一期）──────────────────────────────────────────
+   规矩同上面几处：元素本身写的是终态，只有系统没关动效时才从起始态动过去；只动 transform / opacity / stroke，不弹跳。
+   · 付款成功：一圈细线顺时针画满，对勾随后划出来，整枚标记轻轻放大到位（不过冲）；
+   · 媒体区换图：新的一张淡入、略微放大到位；
+   · 卡片悬停：外层浮起 2px、阴影变大变淡（写在组件的 class 上，motion-reduce 时不动）。 */
+.works-done { width: 64px; height: 64px; color: var(--foreground); }
+.works-done circle { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; }
+.works-done path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes works-pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes works-draw {
+  from { stroke-dashoffset: var(--works-len); }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes works-slide {
+  from { opacity: 0; transform: scale(1.015); }
+  to { opacity: 1; transform: none; }
+}
+/* 平台视频（features/works/VideoEmbed.tsx）：播放按钮外一圈白光慢慢呼吸；灯箱背后磨砂淡入、面板从略小放大到位（不过冲） */
+.works-orb-ring { border: 1.5px solid rgb(255 255 255 / 0.7); opacity: 0.35; }
+@keyframes works-breathe {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.22); }
+}
+@keyframes works-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes works-zoom-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .works-orb-ring { animation: works-breathe 2.4s var(--ease-apple-inout) infinite; }
+  .works-lightbox-scrim { animation: works-fade 260ms ease-out both; }
+  .works-lightbox-panel { animation: works-zoom-in 380ms var(--ease-apple) both; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .works-done { animation: works-pop 420ms var(--ease-apple) both; }
+  .works-done circle { --works-len: 176; stroke-dasharray: 176; animation: works-draw 680ms var(--ease-apple-inout) 120ms both; }
+  .works-done path { --works-len: 40; stroke-dasharray: 40; animation: works-draw 360ms var(--ease-apple) 640ms both; }
+  .works-slide { animation: works-slide 420ms var(--ease-apple) both; }
+}
+
+/* ── 技术 logo（components/TechLogo.tsx；用户 10-16：“让客户能一眼看出来要的东西”，10-21：“能使用官方的用官方的”）──────────
+   静止就是官方彩色（不再收饱和度）。图形文件由 scripts/build-tech-logos.ts 生成：尺寸已按实际内容框归一；深色主题下黑 / 太暗的
+   logo 生成了深色版（反白或提亮），一个文件里两组：.tl-l 浅色主题显示、.tl-d 深色主题显示（PNG 是两张图）。 */
+.tech-logo { color: var(--foreground); }
+.tech-logo-glyph { display: block; width: 100%; height: 100%; }
+.tech-logo-glyph > svg,
+.tech-logo-glyph > img { display: block; width: 100%; height: 100%; }
+.tech-logo .tl-d { display: none; }
+.dark .tech-logo .tl-l { display: none; }
+.dark .tech-logo g.tl-d { display: inline; }
+.dark .tech-logo img.tl-d { display: block; }
+
+/* ── 收藏（毕设成品详情）：红心，收藏时轻轻弹一下（放大一点再回到原样）──────────────────────────────────────── */
+@keyframes heart-pop {
+  0% { transform: scale(0.7); }
+  45% { transform: scale(1.22); }
+  70% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+.heart-pop { animation: heart-pop 420ms var(--ease-apple) both; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .heart-pop { animation: none; }
+}
+
+/* ── 毕业设计首页（pages/capstone/CapstoneHomePage.tsx、features/capstone/MiniScene.tsx）─────────────────────────────────
+   用户 10-20：“一眼看过去全是字……多用一些动效”；同日又说“太侧重计算机类……要做到各种专业平等”。所以首页是一个“说说你的毕设题目”
+   输入框 + 一组同样大小的门类卡，每张卡一个同样用心、循环在动的小画面（SVG），“能不能自动做”只是卡上的状态。规矩：
+   1. 只动 transform / opacity（e2e 的 loading-gallery 查 cap- 开头的关键帧）；“逐笔画出”用从起点等比放大（transform-box: view-box，
+      起点写在元素的 transform-origin 上），不动 stroke-dashoffset；缓动只用 --ease-apple / --ease-apple-inout；
+   2. 示意色只用颜色变量：每张卡给 --cap-accent，线条和底色是正文色的透明度，深浅色跟着 .dark 换；
+   3. 元素本身写的就是完整的终态（线画完、楼长满、家具摆好）；系统关了动效时一律静止、停在画完的那一帧，指针、换色叠层这些
+      只在动的时候才有意义的不画；
+   4. 卡片不在视野里（没有 data-play）时画面暂停；悬停只放大画面一点点、出一个点击的小指针，阴影在伪元素上只变透明度。 */
+:root {
+  --cap-blue: oklch(0.6 0.15 252);
+  --cap-violet: oklch(0.58 0.17 292);
+  --cap-teal: oklch(0.6 0.11 195);
+  --cap-orange: oklch(0.68 0.15 55);
+  --cap-screen: oklch(0.25 0.02 262);
+  --cap-screen-ink: oklch(0.97 0.01 262);
+  --cap-light: oklch(1 0 0);
+  --cap-bezel: oklch(0.22 0 0);
+}
+.dark {
+  --cap-blue: oklch(0.72 0.13 252);
+  --cap-violet: oklch(0.72 0.14 292);
+  --cap-teal: oklch(0.74 0.1 195);
+  --cap-orange: oklch(0.76 0.13 55);
+  --cap-screen: oklch(0.2 0.02 262);
+  --cap-bezel: oklch(0.42 0 0);
+}
+
+/* 进场：一块块错落浮上来（--d 是各自的延迟） */
+@keyframes cap-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.cap-rise { animation: cap-rise 0.55s var(--ease-apple) both; animation-delay: var(--d, 0ms); }
+
+/* 输入框：一块实底（大段输入不做透），聚焦时外面一圈很淡的光 */
+.cap-ask {
+  position: relative;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent), 0 1px 2px oklch(0 0 0 / 0.04), 0 18px 44px -22px oklch(0 0 0 / 0.28);
+}
+.dark .cap-ask { box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 14%, transparent), 0 18px 50px -20px oklch(0 0 0 / 0.6); }
+.cap-ask::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 27px;
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--foreground) 7%, transparent);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-apple);
+  pointer-events: none;
+}
+.cap-ask:focus-within::after { opacity: 1; }
+/* 占位的题目举例：换一条时从下面淡入；逐字打出来的那条后面跟一根细光标 */
+@keyframes cap-hint {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.cap-hint { animation: cap-hint 0.45s var(--ease-apple) both; }
+.cap-caret { display: inline-block; width: 1.5px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; animation: cap-blink 1s steps(2, jump-none) infinite; }
+/* 在看题目：输入框底下一道细光扫过 */
+@keyframes cap-scan {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
+}
+.cap-scan { position: absolute; left: 18px; right: 18px; bottom: 0; height: 2px; overflow: hidden; border-radius: 2px; pointer-events: none; }
+.cap-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--foreground), transparent);
+  opacity: 0.55;
+  animation: cap-scan 1.1s var(--ease-apple-inout) infinite;
+}
+
+/* 门类卡：整张卡悬停抬起一点；阴影在伪元素上，只变透明度 */
+.cap-card { position: relative; isolation: isolate; transition: transform 0.4s var(--ease-apple); }
+.cap-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 2px 4px oklch(0 0 0 / 0.04), 0 22px 44px -22px oklch(0 0 0 / 0.3);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-apple);
+}
+.dark .cap-card::after { box-shadow: 0 22px 48px -20px oklch(0 0 0 / 0.75); }
+.cap-card:focus-visible { transform: translateY(-3px); }
+.cap-card:focus-visible::after { opacity: 1; }
+.cap-card:active { transform: translateY(-1px) scale(0.99); }
+/* 悬停只给有鼠标的设备（触屏点一下就走了，不留半截悬停态） */
+@media (hover: hover) {
+  .cap-card:hover { transform: translateY(-3px); }
+  .cap-card:hover::after { opacity: 1; }
+  .cap-card:hover .cap-scene { transform: scale(1.04); }
+  .cap-card:hover .cap-pointer { animation: cap-pointer 2.6s var(--ease-apple) infinite; }
+  .cap-card:hover .cap-tap { animation: cap-tap 2.6s var(--ease-apple) infinite; }
+  .cap-chip:hover svg.cap-chip-icon { transform: translateY(-1.5px); }
+}
+
+.cap-stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 125%, color-mix(in oklch, var(--cap-accent) 14%, transparent), transparent 70%),
+    color-mix(in oklch, var(--cap-accent) 4%, var(--muted));
+}
+.cap-scene { position: absolute; inset: 0; transform-origin: 50% 70%; transition: transform 0.6s var(--ease-apple); }
+.cap-card:not([data-play]) .cap-scene *,
+.cap-card:not([data-play]) .cap-scene *::before,
+.cap-card:not([data-play]) .cap-scene *::after { animation-play-state: paused !important; }
+.cap-svg { position: absolute; inset: 6% 4%; width: 92%; height: 88%; overflow: visible; }
+
+/* 画面里的笔：线条和底色都是正文色的透明度，点缀是 --cap-accent */
+.cap-svg * { vector-effect: non-scaling-stroke; }
+.cap-svg .ln { fill: none; stroke: color-mix(in oklch, var(--foreground) 40%, transparent); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cap-svg .ln-soft { fill: none; stroke: color-mix(in oklch, var(--foreground) 18%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.cap-svg .ln-faint { fill: none; stroke: color-mix(in oklch, var(--foreground) 9%, transparent); stroke-width: 1; }
+.cap-svg .ac { fill: none; stroke: var(--cap-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cap-svg .card { fill: var(--card); stroke: color-mix(in oklch, var(--foreground) 14%, transparent); stroke-width: 1; }
+.cap-svg .card.ln { stroke: color-mix(in oklch, var(--foreground) 40%, transparent); stroke-width: 1.3; }
+.cap-svg .thick { stroke-width: 2.2; }
+.cap-svg .wall { stroke: color-mix(in oklch, var(--foreground) 62%, transparent); stroke-width: 2.8; stroke-linecap: square; }
+.cap-svg .dashed { stroke-dasharray: 4 3; }
+.cap-svg .box { stroke-width: 1.8; }
+.cap-svg .fl { fill: color-mix(in oklch, var(--foreground) 22%, transparent); }
+.cap-svg .fl-faint { fill: color-mix(in oklch, var(--foreground) 4%, transparent); }
+.cap-svg .fl-soft { fill: color-mix(in oklch, var(--foreground) 10%, transparent); }
+.cap-svg .fl-soft-strong { fill: color-mix(in oklch, var(--foreground) 24%, transparent); }
+.cap-svg .fl-ink { fill: color-mix(in oklch, var(--foreground) 68%, transparent); }
+.cap-svg .fl-chip { fill: color-mix(in oklch, var(--foreground) 76%, transparent); }
+.cap-svg .fl-ac { fill: var(--cap-accent); }
+.cap-svg .fl-ac-soft { fill: color-mix(in oklch, var(--cap-accent) 22%, transparent); }
+.cap-svg .fl-ac-deep { fill: color-mix(in oklch, var(--cap-accent) 70%, var(--foreground)); }
+.cap-svg .ac-stroke { stroke: color-mix(in oklch, var(--cap-accent) 70%, var(--foreground)); stroke-width: 1; }
+.cap-svg .fl-card, .cap-svg .fl-card-solid { fill: var(--card); }
+.cap-svg .bezel { stroke: var(--cap-bezel); stroke-width: 2.6; }
+.cap-svg .fl-bezel { fill: var(--cap-bezel); }
+.cap-svg .board { fill: color-mix(in oklch, var(--cap-accent) 8%, transparent); stroke: color-mix(in oklch, var(--cap-accent) 30%, transparent); stroke-width: 1; }
+.cap-svg .fl-tree { fill: color-mix(in oklch, var(--success) 78%, var(--card)); }
+.cap-svg .tree-hi { fill: color-mix(in oklch, var(--cap-light) 40%, transparent); }
+.cap-svg .fl-lawn { fill: color-mix(in oklch, var(--success) 12%, transparent); }
+.cap-svg .path-road { fill: none; stroke: var(--card); stroke-width: 7; stroke-linecap: round; }
+.cap-svg .fl-water { fill: color-mix(in oklch, var(--cap-blue) 30%, transparent); }
+.cap-svg .water-ring { fill: none; stroke: var(--cap-blue); stroke-width: 1.2; }
+.cap-svg .fl-floor { fill: color-mix(in oklch, var(--cap-orange) 7%, var(--card)); }
+.cap-svg .sheen { fill: var(--cap-light); opacity: 0.45; }
+.cap-svg .stripe { stroke-width: 3; opacity: 0.55; }
+.cap-svg .tape { fill: none; stroke: var(--warning); stroke-width: 2.4; stroke-linecap: round; }
+.cap-svg .fl-film { fill: var(--cap-screen); }
+.cap-svg .hole { fill: color-mix(in oklch, var(--cap-screen-ink) 70%, transparent); }
+.cap-svg .fl-frame { fill: color-mix(in oklch, var(--cap-screen-ink) 14%, transparent); }
+.cap-svg .fl-rec { fill: var(--destructive); }
+.cap-svg .brush { fill: none; stroke-width: 7; stroke-linecap: round; }
+.cap-svg .brush.sky { stroke: color-mix(in oklch, var(--cap-blue) 45%, transparent); }
+.cap-svg .brush.hill { stroke: color-mix(in oklch, var(--success) 70%, transparent); }
+.cap-svg .brush.ground { stroke: color-mix(in oklch, var(--cap-orange) 60%, transparent); }
+.cap-svg .ln-on-ac { fill: none; stroke: color-mix(in oklch, var(--cap-light) 80%, transparent); stroke-linecap: round; }
+
+/* 画面里的动作（都是 transform / opacity；--d 延迟，--t 一轮多长） */
+.cap-svg .k-draw { transform-box: view-box; animation: cap-draw var(--t, 7s) var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-draw.short { --t: 5s; }
+.cap-svg .k-grow-x { transform-box: view-box; animation: cap-draw-x 7s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: cap-bar 5.4s var(--ease-apple-inout) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-rise { transform-box: view-box; animation: cap-rise-y 7s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-fade { animation: cap-row 5.4s var(--ease-apple) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-pop { transform-box: fill-box; transform-origin: center; animation: cap-popin var(--t, 7s) var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-scan { animation: cap-scan-y 3.2s var(--ease-apple-inout) infinite; }
+.cap-svg .k-blink { animation: cap-blink 1.4s var(--ease-apple-inout) infinite; }
+.cap-svg .k-ring { transform-box: fill-box; transform-origin: center; animation: cap-ring 2.2s var(--ease-apple) infinite; }
+.cap-svg .k-onoff { animation: cap-onoff 4.2s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-iter { animation: cap-iter 5.4s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-final { animation: cap-final 5.4s var(--ease-apple) infinite; }
+.cap-svg .k-damp { animation: cap-damp 5.4s var(--ease-apple-inout) infinite; }
+.cap-svg .k-spin { transform-box: view-box; animation: cap-spin 12s linear infinite; }
+.cap-svg .k-spin-rev { transform-box: view-box; animation: cap-spin-rev 7s linear infinite; }
+.cap-svg .k-sun { transform-box: fill-box; transform-origin: center; animation: cap-breathe 4s var(--ease-apple-inout) infinite; }
+.cap-svg .k-window { animation: cap-light 4.6s var(--ease-apple-inout) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-ripple { transform-box: fill-box; transform-origin: center; animation: cap-ripple 2.6s var(--ease-apple) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-ripple-soft { transform-box: fill-box; transform-origin: center; animation: cap-breathe 3.2s var(--ease-apple-inout) infinite; }
+.cap-svg .k-fly { animation: cap-fly 7s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-swap { opacity: 0; animation: cap-swap 6s var(--ease-apple-inout) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-swatch { animation: cap-swatch 6s var(--ease-apple-inout) infinite; }
+.cap-svg .k-sheen { animation: cap-sheen 3.6s var(--ease-apple-inout) infinite; }
+.cap-svg .k-fabric { opacity: 0; animation: cap-fabric 7s var(--ease-apple) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-reel { animation: cap-reel 8s linear infinite; }
+.cap-svg .k-float { animation: cap-float 2.7s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-bubble { transform-box: fill-box; transform-origin: 0% 100%; animation: cap-bubble 5.4s var(--ease-apple) infinite both; animation-delay: var(--d, 0ms); }
+.cap-svg .k-typing { animation: cap-typing 1.2s var(--ease-apple-inout) infinite; animation-delay: var(--d, 0ms); }
+.cap-svg .k-feed { animation: cap-feed 6s linear infinite; }
+
+@keyframes cap-draw {
+  0% { transform: scale(0); }
+  14% { transform: scale(1); }
+  86% { transform: scale(1); opacity: 1; }
+  96%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes cap-draw-x {
+  0% { transform: scaleX(0); }
+  14% { transform: scaleX(1); }
+  86% { transform: scaleX(1); opacity: 1; }
+  96%, 100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes cap-rise-y {
+  0% { transform: scaleY(0); }
+  16% { transform: scaleY(1); }
+  88% { transform: scaleY(1); opacity: 1; }
+  97%, 100% { transform: scaleY(1); opacity: 0; }
+}
+@keyframes cap-bar {
+  0%, 6% { transform: scaleY(0.12); }
+  28%, 80% { transform: scaleY(1); }
+  100% { transform: scaleY(0.12); }
+}
+@keyframes cap-row {
+  0%, 4% { opacity: 0; transform: translateY(5px); }
+  14%, 84% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes cap-popin {
+  0% { opacity: 0; transform: scale(0.4); }
+  10% { opacity: 1; transform: scale(1.08); }
+  16% { transform: scale(1); }
+  86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes cap-scan-y {
+  0% { opacity: 0; transform: translateY(0); }
+  10% { opacity: 0.9; }
+  80% { opacity: 0.9; transform: translateY(var(--dist, 100px)); }
+  90%, 100% { opacity: 0; transform: translateY(var(--dist, 100px)); }
+}
+@keyframes cap-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+@keyframes cap-ring {
+  0% { opacity: 0.5; transform: scale(1); }
+  70%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes cap-onoff {
+  0%, 8% { opacity: 0; }
+  14%, 58% { opacity: 1; }
+  66%, 100% { opacity: 0; }
+}
+@keyframes cap-iter {
+  0% { opacity: 0; }
+  8%, 26% { opacity: 0.85; }
+  34%, 100% { opacity: 0; }
+}
+@keyframes cap-final {
+  0%, 46% { opacity: 0; }
+  56%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes cap-damp {
+  0%, 44% { transform: translateY(-30px); opacity: 0; }
+  50% { transform: translateY(-30px); opacity: 1; }
+  58% { transform: translateY(18px); }
+  65% { transform: translateY(-10px); }
+  72% { transform: translateY(6px); }
+  78% { transform: translateY(-3px); }
+  84%, 92% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+@keyframes cap-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes cap-spin-rev {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes cap-breathe {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.3); }
+}
+@keyframes cap-light {
+  0%, 100% { opacity: 0.3; }
+  40%, 70% { opacity: 1; }
+}
+@keyframes cap-ripple {
+  0% { opacity: 0.7; transform: scale(0.6); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+@keyframes cap-fly {
+  0% { opacity: 0; transform: translate(var(--fx, 0px), var(--fy, 0px)); }
+  14% { opacity: 1; transform: none; }
+  86% { opacity: 1; transform: none; }
+  96%, 100% { opacity: 0; transform: none; }
+}
+@keyframes cap-swap {
+  0%, 30% { opacity: 0; }
+  36%, 62% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+@keyframes cap-swatch {
+  0%, 30% { transform: translateY(0); }
+  36%, 62% { transform: translateY(18px); }
+  68%, 94% { transform: translateY(36px); }
+  100% { transform: translateY(0); }
+}
+@keyframes cap-sheen {
+  0% { opacity: 0; transform: translateX(0) skewX(-12deg); }
+  10% { opacity: 1; }
+  50% { opacity: 1; transform: translateX(96px) skewX(-12deg); }
+  60%, 100% { opacity: 0; transform: translateX(96px) skewX(-12deg); }
+}
+@keyframes cap-fabric {
+  0%, 20% { opacity: 0; }
+  32%, 84% { opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+@keyframes cap-reel {
+  from { transform: translateX(0); }
+  to { transform: translateX(-256px); }
+}
+@keyframes cap-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  20% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+@keyframes cap-bubble {
+  0% { opacity: 0; transform: scale(0.85); }
+  10% { opacity: 1; transform: scale(1); }
+  86% { opacity: 1; transform: scale(1); }
+  96%, 100% { opacity: 0; transform: scale(1); }
+}
+@keyframes cap-typing {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+@keyframes cap-feed {
+  from { transform: translateY(0); }
+  to { transform: translateY(-64px); }
+}
+
+/* 悬停时的小指针：滑过来点一下 */
+.cap-pointer { position: absolute; left: 62%; top: 58%; z-index: 3; width: 14px; height: 14px; opacity: 0; pointer-events: none; }
+.cap-arrow { position: absolute; inset: 0; fill: var(--foreground); stroke: var(--card); stroke-width: 1.2; }
+.cap-tap { position: absolute; left: -7px; top: -7px; width: 18px; height: 18px; border-radius: 9999px; background: var(--foreground); opacity: 0; }
+@keyframes cap-pointer {
+  0% { opacity: 0; transform: translate(30px, 22px); }
+  15% { opacity: 1; }
+  42% { transform: translate(0, 0); }
+  50% { transform: translate(0, 0) scale(0.86); }
+  58%, 82% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+@keyframes cap-tap {
+  0%, 46% { opacity: 0; transform: scale(0.3); }
+  52% { opacity: 0.22; }
+  80%, 100% { opacity: 0; transform: scale(1.8); }
+}
+
+/* 题目举例胶囊：悬停浅着色 */
+.cap-chip { transition: background-color 0.2s var(--ease-apple), transform 0.2s var(--ease-apple); }
+.cap-chip:active { transform: scale(0.97); }
+.cap-chip svg.cap-chip-icon { transition: transform 0.3s var(--ease-apple); }
+
+/* 三步：图标 + 几个字，中间的连线依次长过去，之后一个小亮点沿线走 */
+.cap-step-line { position: relative; flex: 1; min-width: 20px; height: 2px; margin: 0 6px; overflow: hidden; border-radius: 2px; background: color-mix(in oklch, var(--foreground) 10%, transparent); }
+.cap-step-fill { position: absolute; inset: 0; background: color-mix(in oklch, var(--foreground) 55%, transparent); transform-origin: 0 50%; animation: cap-fill 0.9s var(--ease-apple) both; animation-delay: var(--d, 0ms); }
+.cap-step-run { position: absolute; inset: 0; animation: cap-run 2.8s var(--ease-apple-inout) infinite; animation-delay: var(--d, 0ms); }
+.cap-step-run::after { content: ""; position: absolute; top: -1px; right: 0; width: 18px; height: 4px; border-radius: 4px; background: var(--foreground); }
+@media (min-width: 40rem) { .cap-step-line { margin: 0 10px; } }
+@keyframes cap-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes cap-run {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(0); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-rise, .cap-hint, .cap-caret, .cap-scene *, .cap-step-fill, .cap-step-run { animation: none !important; }
+  .cap-card, .cap-scene, .cap-chip, .cap-chip svg.cap-chip-icon, .cap-ask::after, .cap-card::after { transition: none; }
+  .cap-card:hover, .cap-card:focus-visible, .cap-card:active { transform: none; }
+  .cap-card:hover .cap-scene, .cap-card:focus-visible .cap-scene { transform: none; }
+  .cap-pointer, .cap-step-run, .cap-scan, .cap-svg .k-swap, .cap-svg .k-fabric, .cap-svg .k-scan { display: none; }
+}
+
+/* 会员头像光环：一圈金色渐变慢慢转（只动 transform）；减少动态时停住 */
+.member-ring { overflow: hidden; isolation: isolate; }
+.member-ring::before {
+  content: ""; position: absolute; inset: -60%; z-index: -1;
+  background: conic-gradient(from 0deg, #f6d27a, #e8973a, #fff3c4, #f0b24d, #d97a1c, #ffe9a8, #f6d27a);
+  animation: member-ring-spin 8s linear infinite;
+}
+@keyframes member-ring-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .member-ring::before { animation: none; } }

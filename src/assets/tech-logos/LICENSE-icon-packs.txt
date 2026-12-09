@@ -1,0 +1,38 @@
+本目录的技术 / 软件 logo 由 webapp/scripts/build-tech-logos.ts 生成，逐个来源见 webapp/src/lib/techLogos.sources.json。
+品牌 logo 只用来标明“这个工具 / 技术”（指示性使用），商标归各权利人所有；图形没改形状和颜色，只按内容框统一了尺寸、
+深色主题下把黑 / 太暗的部分反白或提亮。
+
+来源一：开放许可的图标包（npm，版本锁在 webapp/package.json）
+- gilbarbara/logos（@iconify-json/logos）—— CC0 1.0，https://github.com/gilbarbara/logos
+- Simple Icons（simple-icons）—— CC0 1.0，https://github.com/simple-icons/simple-icons
+- Devicon（@iconify-json/devicon）—— MIT，Copyright (c) 2015 konpa，https://github.com/devicons/devicon
+- vscode-icons（@iconify-json/vscode-icons）—— MIT，Copyright (c) 2016 Roberto Huertas，https://github.com/vscode-icons/vscode-icons
+- skill-icons（@iconify-json/skill-icons）—— MIT，Copyright (c) 2021 tandpfun，https://github.com/tandpfun/skill-icons
+
+上面三个 MIT 项目的许可证原文（三者相同，只是版权行不同）：
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+来源二：软件官网（产品页 / 官网自带的 logo 与 favicon），原件在 webapp/scripts/tech-logos/official/，每个取自哪个官网
+地址写在 techLogos.sources.json 的 url。这些不是开放许可素材，只作指示性使用；权利人要求停用时删掉对应条目即可。
+
+来源三：自绘（webapp/scripts/tech-logos/drawn/）：官网有人机验证取不到、或本身没有 logo 的（BCrypt、Tkinter），
+照官方配色与形状特征画的。

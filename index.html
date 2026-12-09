@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem("thesis-theme") || "system";
+          var h = new Date().getHours();
+          var dark = p === "dark" || (p === "system" && (h >= 19 || h < 7));
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+    <title>__BRAND_PAGE_TITLE__</title>
+    <meta name="description" content="__BRAND_DESCRIPTION__" />
+    <meta property="og:site_name" content="__BRAND_NAME__" />
+    <meta property="og:title" content="__BRAND_PAGE_TITLE__" />
+    <meta property="og:description" content="__BRAND_DESCRIPTION__" />
+    <script>
+      (function () {
+        if (!/^\/(embed|s)(\/|$)/.test(location.pathname) && !window.__THESIS_SITE_HOST__ && !window.THESIS_SHELL_CONFIG) return;
+        document.documentElement.setAttribute("data-partner", "");
+        document.title = "…";
+        var metas = document.querySelectorAll('meta[name="description"], meta[property^="og:"]');
+        for (var i = 0; i < metas.length; i++) metas[i].parentNode.removeChild(metas[i]);
+        var icon = document.querySelector('link[rel~="icon"]');
+        if (icon) icon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'/%3E";
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div class="boot-splash" style="display:none" aria-hidden="true">
+      <svg class="boot-mark" viewBox="0 0 32 32" width="56" height="56" fill="none"><rect width="32" height="32" rx="8" fill="currentColor"/><circle class="boot-dot" cx="21.5" cy="11.5" r="4.5"/><g class="boot-lines" stroke-width="2.6" stroke-linecap="round"><path d="M8 19.5h13.5"/><path d="M8 24.5h8.5"/></g></svg>
+      <svg class="spinner boot-late" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="1" transform="rotate(0 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.22" transform="rotate(45 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.3" transform="rotate(90 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.5" transform="rotate(180 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.62" transform="rotate(225 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.75" transform="rotate(270 12 12)"/><line x1="12" y1="2.75" x2="12" y2="7.25" stroke-opacity="0.88" transform="rotate(315 12 12)"/></svg>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

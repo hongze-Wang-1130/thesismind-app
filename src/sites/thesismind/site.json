@@ -1,0 +1,19 @@
+{
+  "code": "thesismind",
+  "name": "ThesisMind",
+  "nameCn": "论心",
+  "slogan": "写作助手",
+  "tagline": "论心 · 写作助手",
+  "pageTitle": "ThesisMind · 论心 · 写作助手",
+  "description": "任务书、开题报告、初稿、修改到答辩 PPT，参考文献查得到出处，按学校模板排版。",
+  "domain": "thesismindai.com",
+  "watermark": "ThesisMind · thesismindai.com",
+  "footerContacts": [
+    { "kind": "email", "label": "邮箱", "href": "mailto:1540509443@qq.com" },
+    { "kind": "wechat", "label": "微信", "href": "/contact/wechat-qr.jpg" },
+    { "kind": "github", "label": "GitHub", "href": "https://github.com/hongze-Wang-1130" },
+    { "kind": "x", "label": "X", "href": "https://x.com/frank_hongze" },
+    { "kind": "zhihu", "label": "知乎", "href": "" },
+    { "kind": "xiaohongshu", "label": "小红书", "href": "" }
+  ]
+}
