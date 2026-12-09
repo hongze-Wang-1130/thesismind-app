@@ -1,21 +1,20 @@
 import { Activity, Check, ChevronRight, Circle, CircleAlert, CircleDashed, FolderOpen, History, ListChecks, School } from "lucide-react";
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 
 import { STAGE_NAMES } from "@/features/project/stageMeta";
 import { QUESTIONNAIRE_STEP } from "@/features/project/stageSteps";
 import { STATUS_TEXT as QUESTIONNAIRE_STATUS } from "@/features/questionnaire/questionnaireApi";
 import { paperDocs } from "@/features/project/workbenchDocs";
+import { NavOutline, useDocOutline, useWorkflowOutline } from "@/features/workbench/NavOutline";
 import type { WbDoc } from "@/features/workbench/workbenchApi";
 import { STATUS_TONE, TONE_TEXT } from "@/lib/tones";
 import { cn } from "@/lib/utils";
 import type { Project, Stage } from "@/types";
 
-/** 工作台左栏：上面是当前这份的目录（点了滚过去），下面是步骤（任务书、开题……每步状态一目了然；有文件的点了在中间打开，
+/** 工作台左栏：步骤（任务书、开题……每步状态一目了然；有文件的点了在中间打开；正开着的那一份下面挂着它自己的完整目录，点了滚过去、能直接改，
  *  其余点了打开这一步的详情——上传、换版本、按意见改都在那里）。最底下四个入口：资料（传的文件、助手做的文件、各步的成稿和历史版本、图，在中间一栏看）、学校与专业、要做的步骤、修改记录。 */
 
 const HIDDEN = new Set(["revision"]);
-/** 左栏目录只列到节（章、节两级）：三级标题一列出来，一篇论文几十行，把下面的「步骤」挤得看不见（2026-12-08 用户：“这个目录的显示太奇怪了”） */
-const NAV_DEPTH = 2;
 
 /** 状态色全站一套（lib/tones.ts 的 STATUS_TONE）：进行中蓝、完成绿、失败红、等你处理黄，其余灰 */
 function StatusIcon({ stage }: { stage: Stage }) {
@@ -62,33 +61,14 @@ export function WorkbenchNav({ project, doc, outline, library, progress, footer,
 }) {
   const docs = new Set(paperDocs(project).map((item) => item.key));
   const stages = project.stages.filter((stage) => !HIDDEN.has(stage.kind) && !(project.skipped_stages ?? []).includes(stage.kind));
-  const headings = outline.filter((item) => item.level <= NAV_DEPTH);
-  const [outlineOpen, setOutlineOpen] = useState(true);
+  // 目录挂在它所属的那一步下面（2026-12-09 用户：“这是论文的目录还是任务书的目录呢还是开题报告的目录呢”）；三级全列，每章每节能收起
+  const outlineDoc = paperDocs(project).find((item) => item.key === "outline");
+  const docOutline = useDocOutline(project.id, doc === "outline" || library ? "" : doc, outline);
+  const draftOutline = useWorkflowOutline(project.id, doc === "outline" ? outlineDoc?.workflowId ?? "" : "", project.title ?? "");
+  const toc = doc === "outline" ? draftOutline : docOutline;
   return (
     <nav className="flex h-full min-h-0 flex-col" aria-label="目录与步骤" data-testid="workbench-nav">
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3 pt-3">
-        {headings.length > 0 && (
-          <section className="mb-4">
-            <button type="button" onClick={() => setOutlineOpen((open) => !open)} aria-expanded={outlineOpen} data-testid="nav-outline-toggle"
-                    className="flex w-full items-center gap-1 rounded-lg px-2.5 pb-1.5 text-left text-2xs font-medium tracking-wide text-muted-foreground hover:text-foreground">
-              目录
-              <ChevronRight className={cn("size-3 transition-transform", outlineOpen && "rotate-90")} strokeWidth={2.2} />
-            </button>
-            {outlineOpen && (
-              <ul data-testid="nav-outline">
-                {headings.map((item) => (
-                  <li key={item.id}>
-                    <button type="button" onClick={() => onOutline(item.id)} title={item.text}
-                            className={cn("w-full truncate rounded-lg py-1 pr-2 text-left text-body-sm transition-colors hover:bg-foreground/[0.05]",
-                                          item.level <= 1 ? "mt-1 pl-2.5 font-medium text-foreground" : "pl-6 text-foreground/70")}>
-                      {item.text}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        )}
         <section>
           <p className="px-2.5 pb-1.5 text-2xs font-medium tracking-wide text-muted-foreground">步骤</p>
           <ol data-testid="nav-steps">
@@ -143,6 +123,7 @@ export function WorkbenchNav({ project, doc, outline, library, progress, footer,
                           className="absolute right-1 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity hover:bg-muted hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100 max-lg:opacity-100">
                     <ChevronRight className="size-3.5" />
                   </button>
+                  {active && toc.items.length > 0 && <NavOutline model={toc} onJump={doc === "outline" ? undefined : onOutline} />}
                 </li>
                 </Fragment>
               );

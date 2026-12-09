@@ -5,7 +5,7 @@ import { FileGlyph } from "@/components/ui/icon-chip";
 
 import { ApiError, api, userCancelled } from "@/lib/api";
 import { useUploadProgress } from "@/lib/useUpload";
-import { parseServerTime } from "@/lib/time";
+import { fmtBJ, fmtBJMonthDayTime, parseServerTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 import { Markdown } from "@/components/Markdown";
 import { StreamUnsupported, resumeChat, streamChat, type ChatStreamEvent } from "@/features/project/unitChatStream";
@@ -25,7 +25,7 @@ import { toast } from "@/components/ui/toast";
 import { UploadProgress } from "@/components/ui/upload-progress";
 import { takeChatFiles } from "@/features/start/startApi";
 
-/** 论文单元的「对话」模式（一个单元一条对话线程）。
+/** 论文单元的「对话」模式（后端 unit_chat：一篇论文一条对话线程）。
  *
  *  写论文的另一种方式：像开一个聊天框，一会儿让它写任务书、一会儿改开题、一会儿写论文、画图改图，随时问问题；
  *  学校的表格模板、老师发的 PPT 模板、老师批注过的稿子、自己写好的开题、截图、数据表……直接拖进对话框或粘贴
@@ -844,10 +844,43 @@ function MessageRow({
       </p>
     );
   }
+  return <BubbleRow item={item} enter={enter} busy={busy} projectId={projectId} activeCard={activeCard}
+                    onCardSettled={onCardSettled} onAct={onAct} onOpenStage={onOpenStage} />;
+}
+
+/** 学生和助手的一条消息。时间（北京时间，“12-09 21:40”）平时不占地方：鼠标放上去在下面展开，点一下气泡固定显示
+ *  （手机没有悬停，点一下看）；选字、点链接和按钮不算（2026-12-09 用户：“鼠标放到这个对话上或者点一下才显示时间”）。 */
+function BubbleRow({
+  item,
+  enter,
+  busy,
+  projectId,
+  activeCard,
+  onCardSettled,
+  onAct,
+  onOpenStage,
+}: {
+  item: ChatMessage;
+  enter: string;
+  busy: boolean;
+  projectId: string;
+  activeCard: string;
+  onCardSettled?: (say: boolean) => void;
+  onAct: (id: string, accept: boolean, choice?: string) => void;
+  onOpenStage: (stage: string) => void;
+}) {
+  const [pinned, setPinned] = useState(false);
   const mine = item.role === "user";
+  const when = fmtBJMonthDayTime(item.at);
+  const togglePin = (event: React.MouseEvent) => {
+    if (!when || window.getSelection()?.toString()) return;
+    if ((event.target as HTMLElement).closest("a, button, input, textarea")) return;
+    setPinned((value) => !value);
+  };
   return (
-    <div className={cn("flex", mine ? "justify-end" : "justify-start", enter)} style={{ transformOrigin: mine ? "bottom right" : "bottom left" }}>
-      <div className={cn("min-w-0 max-w-[85%] space-y-1.5", mine && "flex flex-col items-end")}>
+    <div className={cn("group flex", mine ? "justify-end" : "justify-start", enter)} style={{ transformOrigin: mine ? "bottom right" : "bottom left" }}>
+      <div className="relative min-w-0 max-w-[85%]">
+      <div className={cn("min-w-0 space-y-1.5", mine && "flex flex-col items-end")}>
         {(item.files ?? []).length > 0 && (
           <div className={cn("flex flex-wrap gap-1.5", mine && "justify-end")}>
             {(item.files ?? []).map((file) => {
@@ -871,9 +904,9 @@ function MessageRow({
         )}
         {item.text &&
           (mine ? (
-            <div className="whitespace-pre-wrap break-words rounded-2xl bg-primary px-3.5 py-2 text-sm leading-6 text-primary-foreground">{item.text}</div>
+            <div onClick={togglePin} className="whitespace-pre-wrap break-words rounded-2xl bg-primary px-3.5 py-2 text-sm leading-6 text-primary-foreground">{item.text}</div>
           ) : (
-            <div className="min-w-0 max-w-full rounded-2xl bg-muted px-3.5 py-2 text-foreground">
+            <div onClick={togglePin} className="min-w-0 max-w-full rounded-2xl bg-muted px-3.5 py-2 text-foreground">
               <Markdown text={item.text} />
             </div>
           ))}
@@ -894,6 +927,19 @@ function MessageRow({
         {item.card && (
           <ConfirmCard card={item.card} busy={busy} active={!busy && item.card.id === activeCard} onAct={onAct} onOpenStage={onOpenStage} onSettled={onCardSettled} />
         )}
+      </div>
+      {/* 时间浮在这条和下一条之间的空隙里（列表行距 12px）：不占位置，出现、消失都不挤动下面的对话
+          （2026-12-09 用户：“下面的对话还被时间出来挤了一下”） */}
+      {when && (
+        <p
+          className={cn("pointer-events-none absolute top-full px-1 text-[10.5px] leading-3 tabular-nums whitespace-nowrap text-muted-foreground transition-opacity duration-150 ease-out motion-reduce:transition-none",
+                        mine ? "right-0" : "left-0", pinned ? "opacity-100" : "opacity-0 group-hover:opacity-100")}
+          aria-label={fmtBJ(item.at)}
+          data-testid="chat-message-time"
+        >
+          {when}
+        </p>
+      )}
       </div>
     </div>
   );
