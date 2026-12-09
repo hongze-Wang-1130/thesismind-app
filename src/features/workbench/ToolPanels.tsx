@@ -105,7 +105,8 @@ export function FigurePanel({ project, doc, cursor, onClose, onAsk, onInserted }
     onError: (error) => toast.error("没插进去", errorText(error)),
     meta: { quiet: true },
   });
-  const figures = (library.data?.figures ?? []).filter((figure) => figure.source === "figure" || figure.source === "thesis");
+  // 能插进论文的：对话里画的、传上来的文件里的图（论文里的图本来就在论文里，不再列）
+  const figures = (library.data?.figures ?? []).filter((figure) => figure.source === "figure" || figure.source === "embed");
   return (
     <Panel title="插图" onClose={onClose} testId="figure-panel">
       <p className="flex items-center gap-1.5 px-3 pb-2 text-caption text-muted-foreground">
@@ -116,7 +117,7 @@ export function FigurePanel({ project, doc, cursor, onClose, onAsk, onInserted }
         <div className="px-3 py-6"><Thinking size="sm" label="正在找对话里的图" /></div>
       ) : !figures.length ? (
         <div className="px-3 py-6 text-center">
-          <p className="text-body font-medium">对话里还没有图</p>
+          <p className="text-body font-medium">还没有能插的图</p>
           <p className="mt-1 text-caption text-muted-foreground">让助手按论文里的数据画一张，画好回这里插。</p>
           <Button size="sm" variant="outline" className="press mt-3" onClick={() => onAsk("按论文里已有的数据画一张图，我要插到正文里")}>让助手画一张</Button>
         </div>

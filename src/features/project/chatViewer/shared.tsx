@@ -35,8 +35,10 @@ export type Described = {
   /** 论文各步的文档（source=stage）：这一版现成的下载接口、是不是当前版 */
   stage?: { download: string; current: boolean };
   chart?: { spec: ChartSpec; stat: boolean; styles: PaletteStyle[] };
-  /** 客户自己传的原件：看和下载都走这个地址（原样给回，不垫网格、不盖水印） */
+  /** 原样给回的那一份（客户自己传的原件、论文里 / 文件里现在那张图）：看和下载都走这个地址（不垫网格、不盖水印） */
   raw?: string;
+  /** 论文里的图 / 文件里的图：改过的这一版换回原处。ready=false 时按钮灰着，reason 是一句为什么 */
+  putBack?: { label: string; target: "thesis" | "file"; ready: boolean; reason: string } | null;
 };
 
 export function messageOf(error: unknown, fallback: string): string {

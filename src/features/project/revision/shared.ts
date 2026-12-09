@@ -18,7 +18,7 @@ export function isThesisLine(kind: string): boolean {
 }
 
 /** 修改接口的前缀（相对 /api/v1）：初稿线走 /revisions（每一轮一条交付记录，带轮次号），
- *  四种短文档走 /stages/{kind}/revisions（这一环当前的一轮，不带轮次号）。 */
+ *  四种短文档走 /stages/{kind}/revisions（这一步当前的一轮，不带轮次号）。 */
 export function revisionPath(projectId: string, stageKind: string): string {
   if (isThesisLine(stageKind)) return `/projects/${projectId}/revisions`;
   return `/projects/${projectId}/stages/${stageKind}/revisions`;

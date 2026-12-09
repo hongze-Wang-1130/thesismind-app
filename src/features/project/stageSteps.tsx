@@ -4,7 +4,7 @@ import { stageTone } from "@/lib/tones";
 import { STATUS_TEXT as QUESTIONNAIRE_STATUS } from "@/features/questionnaire/questionnaireApi";
 import { isUploadable, uploadedDeliverable } from "@/features/project/StageUpload";
 
-/** 论文单元页（pages/ProjectDetailPage.tsx）的进度条：六个环节 → 步骤格、问卷那一格、默认看哪一环。 */
+/** 论文单元页（pages/ProjectDetailPage.tsx）的进度条：六个环节 → 步骤格、问卷那一格、默认看哪一步。 */
 
 const STATUS_LABEL: Record<StageStatus, string> = {
   not_started: "未开始",
@@ -67,13 +67,13 @@ export function withQuestionnaireStep(steps: StepItem[], questionnaire: Question
   return at >= 0 ? [...steps.slice(0, at), item, ...steps.slice(at)] : [...steps, item];
 }
 
-/** 客户没点进度条时，下面的面板默认摆哪一环。
+/** 客户没点进度条时，下面的面板默认摆哪一步。
  *  以前是"第一个没完成的环节"：一环刚做完就跳到下一环，客户还没点下载页面就换了（2026-09-24 投诉）。 */
 export function defaultStageKind(visible: Stage[]): string | undefined {
   // 有环节在跑，就看它的进度
   const running = visible.find((item) => item.status === "in_progress");
   if (running) return running.kind;
-  // 按进度条从后往前找：系统做完的一环、后面那一环还没动过，就停在做完的这一环，下载按钮就在眼前。
+  // 按进度条从后往前找：系统做完的一环、后面那一步还没动过，就停在做完的这一步，下载按钮就在眼前。
   // 不按完成时间比先后：初稿的完成时间以前一直是空的，按时间比就把刚做完的初稿认成了更早的开题，带去了修改稿。
   // 客户自己上传顶上的环节不算——文件本来就在他手上，该往下走。
   for (let index = visible.length - 2; index >= 0; index -= 1) {

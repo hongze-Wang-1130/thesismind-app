@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Download, ImageIcon } from "lucide-react";
 
@@ -15,9 +15,25 @@ import { fmtBJMonthDayTime, parseServerTime } from "@/lib/time";
 import { cn } from "@/lib/utils";
 
 /** 右栏「图表」「文件」两页（双入口第 3 期）：这篇论文对话里出现过的图和文件（GET /projects/{id}/chat/library）。
- *  点一张图 / 一个文件就在右栏打开（同一个查看器，能改的照样在线改、存新版本）；下载口径和对话里的卡片一样（图的导出盖水印规矩不变）。 */
+ *  点一张图 / 一个文件就在右栏打开（同一个查看器，能改的照样在线改、存新版本）；下载口径和对话里的卡片一样（图的导出盖水印规矩不变）。
+ *  「图表」分三组（2026-12-09）：论文里的图（不用先让助手发）、对话里画的、传上来的 Word / PPT / PDF 里的图；
+ *  论文里的、文件里的改完能在查看器里“换回论文 / 换回原文件”。 */
 
-export type LibraryFigure = { source: OpenSource; id: string; caption: string; kind: string; at: string; version: number };
+export type LibraryFigure = {
+  source: OpenSource;
+  id: string;
+  caption: string;
+  kind: string;
+  at: string;
+  version: number;
+  /** 哪一组：论文里的图 / 对话里画的 / 传上来的文件里的图 */
+  group?: "thesis" | "chat" | "file";
+  /** 卡片上的预览图（最新一版） */
+  thumb?: string;
+  /** 文件里的图：哪个文件 */
+  file?: string;
+  fileId?: string;
+};
 type LibraryFile = { source: OpenSource; id: string; name: string; size: number; at: string; version: number; label?: string; caption?: string };
 export type Library = { figures: LibraryFigure[]; files: { mine: LibraryFile[]; assistant: LibraryFile[] } };
 
@@ -36,14 +52,35 @@ export function when(at: string): string {
   return time ? fmtBJMonthDayTime(time) : "";
 }
 
+/** 卡片上的预览图：滚到看得见才取（文件里的图可能几十张），版本变了重取。 */
 export function Thumb({ projectId, figure }: { projectId: string; figure: LibraryFigure }) {
   const [url, setUrl] = useState("");
+  const [seen, setSeen] = useState(false);
+  const box = useRef<HTMLSpanElement>(null);
+  const path = figure.thumb
+    || `/projects/${projectId}/${figure.source === "thesis" ? "chat/thesis-figures" : "chat/figures"}/${figure.id}`;
   useEffect(() => {
+    const node = box.current;
+    if (seen || !node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setSeen(true);
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setSeen(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "200px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [seen]);
+  useEffect(() => {
+    if (!seen) return;
     let alive = true;
     let objectUrl = "";
     const { token } = readSession();
-    const path = figure.source === "thesis" ? `chat/thesis-figures/${figure.id}` : `chat/figures/${figure.id}`;
-    fetch(`${API_BASE}/projects/${projectId}/${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
+    fetch(`${API_BASE}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
       .then((response) => (response.ok ? response.blob() : Promise.reject(new Error(String(response.status)))))
       .then((blob) => {
         objectUrl = URL.createObjectURL(blob);
@@ -54,9 +91,34 @@ export function Thumb({ projectId, figure }: { projectId: string; figure: Librar
       alive = false;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [projectId, figure.id, figure.source]);
-  return url ? <img src={url} alt={figure.caption} className="h-full w-full object-contain [animation:fade-in_240ms_ease-out_both]" />
-    : <ImageIcon className="size-6 text-neutral-300" strokeWidth={1.5} />;
+  }, [seen, path]);
+  return (
+    <span ref={box} className="flex h-full w-full items-center justify-center">
+      {url ? <img src={url} alt={figure.caption} className="h-full w-full object-contain [animation:fade-in_240ms_ease-out_both]" />
+        : <ImageIcon className="size-6 text-neutral-300" strokeWidth={1.5} />}
+    </span>
+  );
+}
+
+/** 按组排：论文里的图、对话里画的、每个文件一组（《文件名》里的图）。老接口没有 group 的，论文原图算论文组、别的算对话组。 */
+function groupsOf(figures: LibraryFigure[]): { key: string; title: string; rows: LibraryFigure[] }[] {
+  const out: { key: string; title: string; rows: LibraryFigure[] }[] = [];
+  const find = (key: string, title: string) => {
+    let group = out.find((item) => item.key === key);
+    if (!group) {
+      group = { key, title, rows: [] };
+      out.push(group);
+    }
+    return group;
+  };
+  for (const figure of figures) {
+    const group = figure.group || (figure.source === "thesis" ? "thesis" : "chat");
+    if (group === "thesis") find("thesis", "论文里的图").rows.push(figure);
+    else if (group === "file") find(`file:${figure.fileId || figure.file}`, `《${figure.file || "文件"}》里的图`).rows.push(figure);
+    else find("chat", "对话里画的").rows.push(figure);
+  }
+  const order = (key: string) => (key === "thesis" ? 0 : key === "chat" ? 1 : 2);
+  return out.sort((a, b) => order(a.key) - order(b.key));
 }
 
 export function FiguresTab({ projectId, library }: { projectId: string; library: ReturnType<typeof useLibrary> }) {
@@ -64,26 +126,33 @@ export function FiguresTab({ projectId, library }: { projectId: string; library:
   if (library.isError && !library.data) return <LoadError compact className="m-6" title="图表没取回来" error={library.error} onRetry={() => void library.refetch()} />;
   const figures = library.data?.figures ?? [];
   if (!figures.length) {
-    return <Empty title="还没有图" detail="对助手说“画一张研究思路图”，画好的图和从论文里取出来的图都会排在这里。" />;
+    return <Empty title="还没有图" detail="论文里的图、对话里画的图、传上来的文件里的图都会排在这里。" />;
   }
   return (
-    <div className="grid grid-cols-2 gap-3 overflow-y-auto p-3 sm:p-4 xl:grid-cols-3" data-testid="figures-tab">
-      {figures.map((figure) => (
-        <button
-          key={`${figure.source}:${figure.id}`}
-          type="button"
-          onClick={() => openChatFile({ projectId, source: figure.source, id: figure.id, title: figure.caption })}
-          className="press group overflow-hidden rounded-xl border border-border/70 bg-card text-left transition-shadow hover:shadow-sm"
-        >
-          {/* 预览图自带白底网格：容器也用白底 */}
-          <span className="flex aspect-[4/3] items-center justify-center bg-white p-2"><Thumb projectId={projectId} figure={figure} /></span>
-          <span className="block border-t border-border/60 px-2.5 py-1.5">
-            <span className="block truncate text-caption font-medium">{figure.caption}</span>
-            <span className="block truncate text-2xs text-muted-foreground">
-              {[figure.source === "thesis" ? "论文里的图" : "对话里画的", figure.version > 1 ? `第 ${figure.version} 版` : "", when(figure.at)].filter(Boolean).join(" · ")}
-            </span>
-          </span>
-        </button>
+    <div className="space-y-4 overflow-y-auto p-3 sm:p-4" data-testid="figures-tab">
+      {groupsOf(figures).map((group) => (
+        <section key={group.key}>
+          <p className="truncate px-1 pb-1.5 text-caption font-medium text-muted-foreground">{group.title}</p>
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-3">
+            {group.rows.map((figure) => (
+              <button
+                key={`${figure.source}:${figure.id}`}
+                type="button"
+                onClick={() => openChatFile({ projectId, source: figure.source, id: figure.id, title: figure.caption })}
+                className="press group overflow-hidden rounded-xl border border-border/70 bg-card text-left transition-shadow hover:shadow-sm"
+              >
+                {/* 预览图自带白底网格：容器也用白底 */}
+                <span className="flex aspect-[4/3] items-center justify-center bg-white p-2"><Thumb projectId={projectId} figure={figure} /></span>
+                <span className="block border-t border-border/60 px-2.5 py-1.5">
+                  <span className="block truncate text-caption font-medium">{figure.caption}</span>
+                  <span className="block truncate text-2xs text-muted-foreground">
+                    {[figure.version > 1 ? `改到第 ${figure.version} 版` : "", when(figure.at)].filter(Boolean).join(" · ") || " "}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );

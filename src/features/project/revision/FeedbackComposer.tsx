@@ -101,7 +101,7 @@ export function FeedbackComposer({
   const input = useRef<HTMLInputElement>(null);
   const previews = useRef<string[]>([]);
   const endpoints = revisionApi(projectId, stage.kind);
-  // 学生自己改好的也能直接传成下一版：初稿线传成修改稿，任务书 / 开题传成这一环的新一版（答辩稿、PPT 不收上传）
+  // 学生自己改好的也能直接传成下一版：初稿线传成修改稿，任务书 / 开题传成这一步的新一版（答辩稿、PPT 不收上传）
   const uploadKind = isThesisLine(stage.kind) ? "revision" : isUploadable(stage.kind) ? stage.kind : "";
 
   useEffect(() => () => previews.current.forEach((url) => URL.revokeObjectURL(url)), []);

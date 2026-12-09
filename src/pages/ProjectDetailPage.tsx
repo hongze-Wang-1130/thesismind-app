@@ -80,12 +80,12 @@ function rememberedView(projectId: string): UnitView {
 
 export function ProjectDetailPage() {
   const { projectId = "" } = useParams();
-  // 从「答辩 → 答辩稿 / 答辩 PPT」进来（/projects?stage=… 里挑了这个单元，2026-10-03 后台审计 P2-12）：直接打开那一环、按环节看。
+  // 从「答辩 → 答辩稿 / 答辩 PPT」进来（/projects?stage=… 里挑了这个单元，2026-10-03 后台审计 P2-12）：直接打开那一步、按环节看。
   // 之后客户自己换步骤也写进 ?stage=（pickStage），浏览器前进后退在步骤之间走；只有 ?step=（初稿向导的第几步）也是初稿
   const [searchParams, setSearchParams] = useSearchParams();
   const urlStage = searchParams.get("stage") || (searchParams.get("step") ? "draft" : "");
   const [active, setActive] = useState(urlStage);
-  // 上一次渲染时面板上摆的是哪个单元的哪一环、当时什么状态：用来认出"正看着的这一环刚做完"
+  // 上一次渲染时面板上摆的是哪个单元的哪一步、当时什么状态：用来认出"正看着的这一步刚做完"
   const [shown, setShown] = useState<{ project: string; kind: string; status: StageStatus } | null>(null);
   // “已有什么、还需要什么”开着没有（记着是哪个单元的）：第一次进单元时打开，一直开到客户点「开始」或关掉
   const [onboarding, setOnboarding] = useState<{ project: string; open: boolean } | null>(null);
@@ -227,7 +227,7 @@ export function ProjectDetailPage() {
   const questionnaireOpen = active === QUESTIONNAIRE_STEP && Boolean(data.questionnaire?.enabled);
   // 客户点过的环节被起点向导跳过了，就回到默认
   let picked = active && visibleStages.some((item) => item.kind === active) ? active : "";
-  // 客户正看着的那一环在后台跑完（或失败）了：把它钉住，之后再怎么轮询、别的环节怎么变都不挪走，
+  // 客户正看着的那一步在后台跑完（或失败）了：把它钉住，之后再怎么轮询、别的环节怎么变都不挪走，
   // 下载按钮 / 失败原因要让他看得到。换环节只能他自己点进度条或"下一步"。
   if (!picked && shown?.project === data.id && shown.status === "in_progress") {
     const was = visibleStages.find((item) => item.kind === shown.kind);
@@ -250,9 +250,9 @@ export function ProjectDetailPage() {
   // 交付记录、onboarded 变成 true——弹窗不跟着自己关掉，只认客户点「开始」或关掉
   if (data.onboarded === false && onboarding?.project !== data.id) setOnboarding({ project: data.id, open: true });
   const showOnboarding = onboarding?.project === data.id ? onboarding.open : data.onboarded === false;
-  // 时间线上点"跳到这一版"：回到按环节看，打开那一环，点亮那一版（修改轮次顺带打开它改了什么）
+  // 时间线上点"跳到这一版"：回到按环节看，打开那一步，点亮那一版（修改轮次顺带打开它改了什么）
   const openEvent = (event: TimelineEvent) => {
-    // 事件记在哪一环就回哪一环：任务书、开题、答辩稿、PPT 的“老师意见”记在各自那一环（revision_service.open_stage_round），
+    // 事件记在哪一步就回哪一步：任务书、开题、答辩稿、PPT 的“老师意见”记在各自那一步（revision_service.open_stage_round），
     // 以前凡是老师意见一律跳到全文的修改（2026-10-04 对账审计 P1-11）。全文那条线的意见本来就记在 revision 上
     const wanted = event.stage || "revision";
     const kind = visibleStages.some((item) => item.kind === wanted) ? wanted : "revision";
@@ -497,7 +497,7 @@ export function ProjectDetailPage() {
           <TextButton
             tone="default"
             onClick={() => pickStage(nextStage.kind)}
-            title={`只是切到「${nextStage.name}」看看，不会自动开始；这一环的文件随时可以回来下载。`}
+            title={`只是切到「${nextStage.name}」看看，不会自动开始；这一步的文件随时可以回来下载。`}
           >
             {`下一步：${nextStage.name}`}
             <span aria-hidden>→</span>

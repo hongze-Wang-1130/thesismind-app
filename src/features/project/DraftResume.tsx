@@ -17,7 +17,7 @@ import type { Deliverable, ResumeCharge, ThesisJob } from "@/types";
 
 /** 初稿那一单停下了（client_state = needs_action）：能从断点续跑就给「继续生成」，不能就请客服看。
  *
- *  以前卡片上是通用的"重试"：点了只是再开一次初稿这一环（POST /stages/draft），服务端原样返回，任务照旧停着。
+ *  以前卡片上是通用的"重试"：点了只是再开一次初稿这一步（POST /stages/draft），服务端原样返回，任务照旧停着。
  *  续跑是另一个接口：POST /theses/{job}/retry（backend/main.py retry_job），任务失败了、检查点还在
  *  （GET /theses/{job} 的 resume_available）才能用。
  *  要不要再付费（2026-10-04 门户对账 P0-8）：上一次的费用已经自动退回的，接着生成要按下单时的价再付一次。GET /theses/{job}

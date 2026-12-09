@@ -836,7 +836,7 @@ export const EN: Record<string, string> = {
   "还没填学校和专业": "School and major not set yet",
   "论文已建好": "Thesis created",
   "取消": "Cancel",
-  "题目现在可以先不填，选题本身就是任务书那一环的事。": "You can leave the title blank for now; choosing it is part of the task-book stage.",
+  "题目现在可以先不填，选题本身就是任务书那一步的事。": "You can leave the title blank for now; choosing it is part of the task-book stage.",
   "例如：某公司财务风险及其防范研究": "e.g. Financial risk and its prevention at Company A",
   "创建中…": "Creating…",
   "创建": "Create",
@@ -857,7 +857,7 @@ export const EN: Record<string, string> = {
   "开始": "Start",
   "继续": "Continue",
   "我已经有了，上传文件": "I already have it; upload the file",
-  "接受 Word（.docx）或 PDF；上传后这一环即算完成。": "Accepts Word (.docx) or PDF; uploading completes this stage.",
+  "接受 Word（.docx）或 PDF；上传后这一步即算完成。": "Accepts Word (.docx) or PDF; uploading completes this stage.",
   "接受 Word（.docx）或 PDF。从哪一步开始都行。": "Accepts Word (.docx) or PDF. Start from any stage.",
   "论文不存在": "This thesis doesn't exist",
 

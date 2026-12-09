@@ -9,8 +9,8 @@ import type { Round, StageRevisionView } from "./types";
 
 /** 任务书 / 开题报告 / 答辩稿 / 答辩 PPT 的"修改"入口：环节卡片上一个文字动作，点了在卡片里展开同一个修改面板。
  *
- *  数据走 /stages/{kind}/revisions：这一环当前的一轮（待确认 / 进行中 / 没改成 / 刚改完，含报告）+ 各版。
- *  这一轮改完就是这一环的新一版（设为当前版，旧版都留着，在版本抽屉里能下载、设回当前版）。
+ *  数据走 /stages/{kind}/revisions：这一步当前的一轮（待确认 / 进行中 / 没改成 / 刚改完，含报告）+ 各版。
+ *  这一轮改完就是这一步的新一版（设为当前版，旧版都留着，在版本抽屉里能下载、设回当前版）。
  *
  *  做成 hook：入口（"按老师意见修改"文字链接、"上一轮改了什么"）和面板本身放在卡片的不同位置，
  *  由卡片自己摆；active 为假时（环节在生成、不是短文档）不拉数据、面板收起，和以前"不渲染"一样。 */
@@ -22,7 +22,7 @@ export function useStageRevision({
 }: {
   project: Project;
   stage: Stage;
-  /** 时间线上点了这一环某一版：是这一轮改出来的那一版就直接打开它的结果 */
+  /** 时间线上点了这一步某一版：是这一轮改出来的那一版就直接打开它的结果 */
   focusVersionId?: { id: string; nonce: number } | null;
   active: boolean;
 }) {
@@ -121,10 +121,10 @@ export function useStageRevision({
   ) : null;
 
   return {
-    /** 这一环能按意见修改（有版本、不在生成） */
+    /** 这一步能按意见修改（有版本、不在生成） */
     available,
     studioOpen,
-    /** 这一环正在生成时、当前版不是可改的原文件时入口灰着（为什么写在 info 里） */
+    /** 这一步正在生成时、当前版不是可改的原文件时入口灰着（为什么写在 info 里） */
     disabled: stage.status === "in_progress" || Boolean(formatProblem),
     word,
     info: formatProblem || info,

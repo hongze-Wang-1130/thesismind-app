@@ -13,13 +13,14 @@ import { toast } from "@/components/ui/toast";
 /** 对话里的文件在线打开（后端 unit_chat_open）：这里只放轻的部分——“打开”的全局开关、改过的版本卡片；
  *  真正的查看 / 编辑面板（在线 Office、画布、统计图编辑、PDF、表格……）在 ChatFileViewer 里，第一次点“打开”才加载。
  *
- *  source：file 助手发的文件 / figure 对话里的图 / thesis 论文里取出来的原图（只看）/ upload 学生自己传的文件 /
+ *  source：file 助手发的文件 / figure 对话里的图 / thesis 论文里的图（「图表」页列出的能改、能换回论文；对话里发的原图只看）/
+ *  upload 学生自己传的文件 / embed 学生传的 Word、PPT、PDF 里的图（能改、能换回那个文件）/
  *  stage 论文各步的文档（id 是哪一步：task_book、proposal……、draft 初稿线；在线改存成这一步的新一版）。
  *
  *  在哪儿打开（双入口第 3 期）：整屏对话页右边有成品区时，“打开”在成品区里（usePaneOpen 挂上了），不弹层；
  *  没有成品区（步骤页里的对话、后台关了成品区）照旧弹层。 */
 
-export type OpenSource = "file" | "figure" | "thesis" | "upload" | "stage";
+export type OpenSource = "file" | "figure" | "thesis" | "upload" | "stage" | "embed";
 export type OpenTarget = { projectId: string; source: OpenSource; id: string; version?: number; title?: string };
 
 let current: OpenTarget | null = null;

@@ -176,7 +176,7 @@ export type UpstreamChange = {
   text: string;
 };
 
-/** 这一环已做出来的那一版读的上游，后来换了版。 */
+/** 这一步已做出来的那一版读的上游，后来换了版。 */
 export type UpstreamUpdate = {
   stale: boolean;
   changes: UpstreamChange[];
@@ -186,9 +186,9 @@ export type UpstreamUpdate = {
   /** revise 初稿线开一轮修改 / regenerate 重新生成一版 / wait 初稿还没生成完 */
   action: "revise" | "regenerate" | "wait";
   action_label: string;
-  /** 整句说明（哪一环换成了哪一版、什么时间 + 这一环怎么办） */
+  /** 整句说明（哪一步换成了哪一版、什么时间 + 这一步怎么办） */
   message: string;
-  /** 只有"这一环怎么办"那半句，界面上变化另列 */
+  /** 只有"这一步怎么办"那半句，界面上变化另列 */
   note?: string;
   pending_round_id?: string;
 };
@@ -206,9 +206,9 @@ export type Stage = {
   versions?: StageVersions | null;
   /** 单元详情里才有："上游已更新"提示，没有就是 null */
   upstream_update?: UpstreamUpdate | null;
-  /** 后台给这一环开了按次收费时：这位客户生成一次的价（预存代理的客户已乘倍率）；不收钱是 null */
+  /** 后台给这一步开了按次收费时：这位客户生成一次的价（预存代理的客户已乘倍率）；不收钱是 null */
   price?: { price_yuan: string; charge: boolean; item: string } | null;
-  /** 计划里这一环是 have 已有 / need 需要 / skip 不需要（2026-10-16，老后端没有） */
+  /** 计划里这一步是 have 已有 / need 需要 / skip 不需要（2026-10-16，老后端没有） */
   plan?: PlanState;
   /** 能不能用客户自己的文件顶上（任务书、开题、文献综述、初稿、修改） */
   uploadable?: boolean;
@@ -218,9 +218,9 @@ export type Stage = {
   blocked_hint?: string;
   /** 挡着的是什么：title 先定题目 / upload 先上传 / complete 先完成前一步（2026-10-29） */
   blocked_action?: "title" | "upload" | "complete" | "";
-  /** 题目改过、这一环现在用的那一份是按旧题目写的（只提示，不作废）；没有就是 null */
+  /** 题目改过、这一步现在用的那一份是按旧题目写的（只提示，不作废）；没有就是 null */
   title_change?: { was: string } | null;
-  /** 专业 / 学校 / 格式模板改过、这一环现在用的那一份是按旧值做的（只提示，不作废；2026-10-29 体检 A8）。
+  /** 专业 / 学校 / 格式模板改过、这一步现在用的那一份是按旧值做的（只提示，不作废；2026-10-29 体检 A8）。
    *  was / now 是给人看的写法（「会计学」、《某校本科论文模板》、通用格式） */
   settings_change?: SettingsChange[] | null;
 };
@@ -229,7 +229,7 @@ export type SettingsChange = { field: "major" | "school" | "format_preset_id"; l
 
 export type PlanState = "have" | "need" | "skip";
 
-/** 论文详情里的 plan：客户定过没有、每一环的状态 */
+/** 论文详情里的 plan：客户定过没有、每一步的状态 */
 export type ProjectPlan = { chosen: boolean; stages: Record<string, PlanState>; source: string };
 
 /** GET /projects/{id}/plan：弹窗用 */

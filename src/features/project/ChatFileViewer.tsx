@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Dialog as Base } from "@base-ui/react/dialog";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Download, Maximize2, Minimize2, PencilLine, X } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Download, ImageUp, Maximize2, Minimize2, PencilLine, X } from "lucide-react";
 
 import { api } from "@/lib/api";
 import { downloadFigure } from "@/lib/download";
@@ -64,14 +64,26 @@ function useViewer(target: OpenTarget) {
     [client, target.projectId, target.source, target.id],
   );
 
+  // 改过的图换回原处（论文 → 论文的新一版；文件 → 那个文件的新一版）：步骤、成品区、对话、版本都跟着刷新
+  const putBack = useMutation({
+    mutationFn: () => api.post<{ target: string; label?: string; version?: number }>(`${base}/put-back`, { v: current }),
+    onSuccess: (result) => {
+      toast.success(result.target === "thesis" ? "已换回论文" : "已换回原文件",
+        result.target === "thesis" ? `存成了${result.label || "新的一版"}，旧版都留着。` : `存成了第 ${result.version} 版，旧版都留着。`);
+      for (const key of ["chat-library", "project", "unit-chat", "chat-open", "workbench-doc", "timeline"]) {
+        void client.invalidateQueries({ queryKey: [key, target.projectId] });
+      }
+    },
+    onError: (error) => toast.error("没换回去", messageOf(error, "稍后再试")),
+    meta: { quiet: true },
+  });
+
   const downloads = useDownload();
   const download = (part?: DownloadPart) => {
     if (!data) return;
     const path =
-      target.source === "thesis"
-        ? `/projects/${target.projectId}/chat/thesis-figures/${target.id}?download=1`
-        : data.raw && !part
-          ? `${data.raw}?download=1` // 客户自己传的原件：原样拿回，不盖水印
+      data.raw && !part
+        ? `${data.raw}?download=1` // 原样给回的那一份（自己传的原件、论文里现在那张图）：原样拿回，不盖水印
         : target.source === "stage" && data.stage?.download
           ? data.stage.download
           : `${base}/file?v=${current}${part ? `&part=${encodeURIComponent(part.part)}` : ""}&download=1`;
@@ -89,16 +101,18 @@ function useViewer(target: OpenTarget) {
   const subtitle = data
     ? target.source === "stage"
       ? "在线改完自动存成这一步的新一版，旧版本不动"
-      : data.versions.length > 1 ? `共 ${data.versions.length} 个版本 · 改过的都存成新版本，旧版本不动`
-        : data.edit || data.viewer === "office" ? "改过会存成新版本，原件不动" : "在线查看"
+      : data.putBack && !data.putBack.ready && data.putBack.reason
+        ? data.putBack.reason // 换不回去的时候只说一句为什么
+        : data.versions.length > 1 ? `共 ${data.versions.length} 个版本 · 改过的都存成新版本，旧版本不动`
+          : data.edit || data.viewer === "office" ? "改过会存成新版本，原件不动" : "在线查看"
     : " ";
-  return { base, described, data, current, editing, setEditing, saved, downloads, download, pick, versionOptions, editLabel, subtitle };
+  return { base, described, data, current, editing, setEditing, saved, putBack, downloads, download, pick, versionOptions, editLabel, subtitle };
 }
 
 type ViewerState = ReturnType<typeof useViewer>;
 
 /** 顶上一排的动作：切版本、改、下载（弹层和右栏一样）。 */
-function ViewerActions({ viewer, target }: { viewer: ViewerState; target: OpenTarget }) {
+function ViewerActions({ viewer }: { viewer: ViewerState }) {
   const { data, versionOptions, current, editLabel, editing } = viewer;
   return (
     <>
@@ -112,11 +126,19 @@ function ViewerActions({ viewer, target }: { viewer: ViewerState; target: OpenTa
           <span className="max-sm:hidden">{editLabel}</span>
         </Button>
       )}
+      {data?.putBack && !editing && (
+        <Button size="sm" variant="outline" disabled={!data.putBack.ready} loading={viewer.putBack.isPending}
+                title={data.putBack.ready ? undefined : data.putBack.reason} onClick={() => viewer.putBack.mutate()}
+                data-testid="chat-open-put-back">
+          <ImageUp />
+          <span className="max-sm:hidden">{data.putBack.label}</span>
+        </Button>
+      )}
       {data && (
         <MoreMenu
           label="下载"
           items={
-            data.downloads.length > 0 && target.source !== "thesis"
+            data.downloads.length > 0
               ? data.downloads.map((part) => ({ key: part.part, label: part.label, icon: Download, onSelect: () => viewer.download(part),
                                                  hint: part.source ? "需无水印导出" : undefined }))
               : [{ key: "file", label: "下载", icon: Download, onSelect: () => viewer.download() }]
@@ -131,7 +153,7 @@ function ViewerActions({ viewer, target }: { viewer: ViewerState; target: OpenTa
 }
 
 /** 手机上切版本放在顶栏下面一行 + 查看 / 编辑区本身。 */
-function ViewerContent({ viewer, target }: { viewer: ViewerState; target: OpenTarget }) {
+function ViewerContent({ viewer }: { viewer: ViewerState }) {
   const { described, data, versionOptions, current } = viewer;
   return (
     <>
@@ -150,7 +172,6 @@ function ViewerContent({ viewer, target }: { viewer: ViewerState; target: OpenTa
             key={`${data.version}:${viewer.editing ? "edit" : "view"}`}
             data={data}
             base={viewer.base}
-            target={target}
             editing={viewer.editing}
             onCancel={() => viewer.setEditing(false)}
             onSaved={viewer.saved}
@@ -173,10 +194,10 @@ export function ChatFilePane({ target, leading, trailing }: { target: OpenTarget
           <p className="truncate text-body font-semibold">{viewer.data?.name || target.title || "打开文件"}</p>
           <p className="truncate text-caption text-muted-foreground">{viewer.subtitle}</p>
         </div>
-        <ViewerActions viewer={viewer} target={target} />
+        <ViewerActions viewer={viewer} />
         {trailing}
       </div>
-      <ViewerContent viewer={viewer} target={target} />
+      <ViewerContent viewer={viewer} />
     </div>
   );
 }
@@ -205,7 +226,7 @@ export function ChatFileViewer({ target, onClose }: { target: OpenTarget; onClos
               <Base.Title className="truncate text-body-lg font-semibold">{viewer.data?.name || target.title || "打开文件"}</Base.Title>
               <Base.Description className="truncate text-caption text-muted-foreground">{viewer.subtitle}</Base.Description>
             </div>
-            <ViewerActions viewer={viewer} target={target} />
+            <ViewerActions viewer={viewer} />
             <button
               type="button"
               onClick={() => setFullscreen((value) => !value)}
@@ -219,7 +240,7 @@ export function ChatFileViewer({ target, onClose }: { target: OpenTarget; onClos
               <X className="size-4" />
             </Base.Close>
           </header>
-          <ViewerContent viewer={viewer} target={target} />
+          <ViewerContent viewer={viewer} />
         </Base.Popup>
       </Base.Portal>
     </Base.Root>
@@ -229,7 +250,6 @@ export function ChatFileViewer({ target, onClose }: { target: OpenTarget; onClos
 function Body({
   data,
   base,
-  target,
   editing,
   onCancel,
   onSaved,
@@ -237,7 +257,6 @@ function Body({
 }: {
   data: Described;
   base: string;
-  target: OpenTarget;
   editing: boolean;
   onCancel: () => void;
   onSaved: (version: number, stay?: boolean) => void;
@@ -248,12 +267,7 @@ function Body({
   if (editing && data.edit === "drawio") return <DrawioEditor data={data} base={base} onCancel={onCancel} onSaved={onSaved} />;
   if (editing && data.edit === "chart") return <ChartEditor data={data} base={base} onCancel={onCancel} onSaved={onSaved} />;
   if (data.viewer === "image" || data.viewer === "drawio") {
-    const path =
-      target.source === "thesis"
-        ? `/projects/${target.projectId}/chat/thesis-figures/${target.id}`
-        : data.raw
-          ? data.raw
-        : `${base}/file?v=${data.version}&part=${encodeURIComponent(data.preview)}`;
+    const path = data.raw || `${base}/file?v=${data.version}&part=${encodeURIComponent(data.preview)}`;
     return <ImageView path={path} alt={data.caption || data.name} />;
   }
   if (data.viewer === "pdf") return <PdfView data={data} base={base} />;

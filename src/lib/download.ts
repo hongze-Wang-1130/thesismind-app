@@ -20,7 +20,7 @@ export async function downloadRevision(projectId: string, roundId: string, fallb
   return downloadAuthorized(`${API_BASE}/projects/${projectId}/revisions/${roundId}/file`, fallbackName, onProgress);
 }
 
-/** 某一环的某一版（任务书 / 开题 / 答辩稿 / PPT 走 versions/{id}/file，初稿线走 revisions/{id}/file）。
+/** 某一步的某一版（任务书 / 开题 / 答辩稿 / PPT 走 versions/{id}/file，初稿线走 revisions/{id}/file）。
  *  path 是版本接口给的相对路径（DocVersion.download）。 */
 export async function downloadVersionFile(projectId: string, path: string, fallbackName: string, onProgress?: DownloadProgress): Promise<string> {
   return downloadAuthorized(`${API_BASE}/projects/${projectId}/${path}`, fallbackName, onProgress);

@@ -190,5 +190,5 @@ export type Round = {
 
 export type Overview = { versions: Round[]; pending: Round | null; can_start: boolean };
 
-/** 短文档 GET /stages/{kind}/revisions：这一环当前的一轮（待确认 / 进行中 / 刚完成，含报告）+ 各版 */
+/** 短文档 GET /stages/{kind}/revisions：这一步当前的一轮（待确认 / 进行中 / 刚完成，含报告）+ 各版 */
 export type StageRevisionView = { kind: string; round: Round | null; versions: StageVersions };

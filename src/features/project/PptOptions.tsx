@@ -21,7 +21,7 @@ import { FileGlyph } from "@/components/ui/icon-chip";
  *  - 开始生成：POST /projects/{id}/stages/ppt，body {payload: {pages?, ratio?, theme_id?}}——只带客户改过的项，不改就是自动；
  *    上一次生成记下的选项（交付记录 payload.options）作起点：失败了重试、做完了"再做一次"，都还是上次那套；
  *  - 模板：POST /projects/{id}/ppt-template（multipart file）、DELETE 同一地址，都返回整个单元，直接换掉单元状态；
- *  - 状态：ppt 那一环交付记录 payload.ppt_template = {name, mode, slides, ratio, uploaded_at, notes[]}，没有这个键就是没传。 */
+ *  - 状态：ppt 那一步交付记录 payload.ppt_template = {name, mode, slides, ratio, uploaded_at, notes[]}，没有这个键就是没传。 */
 
 type PptTemplate = { name?: string; mode?: string; slides?: number; ratio?: string; uploaded_at?: string; notes?: string[] };
 /** 上一次生成记下的选项（交付记录 payload.options）。use_template / defense_minutes / figures 是对话里能定、卡片上不摆的几项 */

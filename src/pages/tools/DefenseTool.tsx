@@ -603,7 +603,7 @@ function FromProjectsHint({ tool }: { tool: Tool }) {
       <div className="mt-2.5 flex flex-wrap gap-2">
         {items.map((project) => {
           const stage = project.stages.find((entry) => entry.kind === kind);
-          // 这一环在那篇论文里设成了“不需要”（已有 / 需要 / 不需要，10-16）：说清楚，别说“可以生成”
+          // 这一步在那篇论文里设成了“不需要”（已有 / 需要 / 不需要，10-16）：说清楚，别说“可以生成”
           const state = !stage ? "" : stage.status === "skipped" ? "这篇设成了不需要" : stage.status === "done" ? "已生成"
             : stage.status === "in_progress" ? "正在生成" : stage.blocked_by.length ? `先完成${stage.blocked_by.join("、")}` : "可以生成";
           return (

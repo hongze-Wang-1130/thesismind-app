@@ -38,7 +38,7 @@ import { ThesisDeaiPanel } from "@/features/detection/ThesisDeai";
 
 /** 论文单元页当前环节的主卡（页面见 pages/ProjectDetailPage.tsx）。 */
 
-/** 从时间线或别的卡片跳过来：打开哪一环、点亮哪一版、要不要直接打开修改面板。nonce 每次跳转都换，同一版点两次也会再点亮。 */
+/** 从时间线或别的卡片跳过来：打开哪一步、点亮哪一版、要不要直接打开修改面板。nonce 每次跳转都换，同一版点两次也会再点亮。 */
 export type JumpFocus = { kind: string; deliverableId?: string; versionKey?: string; open?: boolean; nonce: number };
 
 export function StagePanel({
@@ -53,7 +53,7 @@ export function StagePanel({
   stage: Stage;
   onSwitch?: (kind: string) => void;
   focus?: JumpFocus | null;
-  /** 这一环能按意见修改时，卡片上的"修改"按钮 */
+  /** 这一步能按意见修改时，卡片上的"修改"按钮 */
   onRevise?: () => void;
   /** 没题目挡着时“去填题目”：滚到顶上的「先定题目」、把光标放进去（2026-10-29） */
   onEditTitle?: () => void;
@@ -84,7 +84,7 @@ export function StagePanel({
     // 失败的话摆在卡片上（notice），全局不再另弹一条（P2-16）
     meta: { quiet: true },
   });
-  // 这一环生成一次的价（后台开了收费才有）；有价就先弹确认框，确认了才开工、开工即扣
+  // 这一步生成一次的价（后台开了收费才有）；有价就先弹确认框，确认了才开工、开工即扣
   const price = stage.price?.charge ? stage.price.price_yuan : "";
   const [confirmStart, setConfirmStart] = useState(false);
   // 确认框里像小工具的那个框一样摆余额：不够就先拦下、给出路（预存代理找代理，在线支付没开通找客服）
@@ -106,8 +106,8 @@ export function StagePanel({
     : null;
   const uploaded = uploadedDeliverable(stage.deliverables);
   const uploadable = isUploadable(stage.kind);
-  // 初稿这一环开工后就是那个向导本身，不要再让客户多点一层"进入"；
-  // 但客户把自己的初稿传上来了，这一环就算完成，不再摆向导。
+  // 初稿这一步开工后就是那个向导本身，不要再让客户多点一层"进入"；
+  // 但客户把自己的初稿传上来了，这一步就算完成，不再摆向导。
   const wizard = stage.kind === "draft" && !uploaded
     ? stage.deliverables.find((item) => item.workflow_id && !item.job_id)
     : undefined;
@@ -131,7 +131,7 @@ export function StagePanel({
       && !stage.awaiting_upload,
   });
   const extraDownload = useDeliverableDownload(project.id, finished?.id ?? "");
-  // 初稿那一单停下了：从断点续跑或找客服（DraftResume）。通用的"重试"只是再开一次这一环，任务原样停着
+  // 初稿那一单停下了：从断点续跑或找客服（DraftResume）。通用的"重试"只是再开一次这一步，任务原样停着
   const draftFailure = useDraftResume({
     projectId: project.id,
     item: stage.kind === "draft" && !running && !uploaded && failed?.job_id ? failed : undefined,
@@ -231,7 +231,7 @@ export function StagePanel({
 
   const menuItems: (MoreMenuItem | false)[] = [
     ...uploadedFile.menuItems,
-    // 上传顶掉的那一环，交付记录上还挂着同一份文件：按单元命名另存一份
+    // 上传顶掉的那一步，交付记录上还挂着同一份文件：按单元命名另存一份
     Boolean(uploaded && finished?.has_file) && {
       key: "download-named",
       label: extraDownload.busy ? downloadBusyLabel(extraDownload.progress) : "按论文题目命名下载",
@@ -351,7 +351,7 @@ export function StagePanel({
         actions={<MoreMenu items={menuItems} label={`${stage.name}的更多操作`} />}
       />
 
-      {/* 任务书 / 开题换了版：这一环已做出来的那一版是按旧版写的。初稿线开一轮修改，其余重新生成一版 */}
+      {/* 任务书 / 开题换了版：这一步已做出来的那一版是按旧版写的。初稿线开一轮修改，其余重新生成一版 */}
       <UpstreamNotice project={project} stage={stage} onRound={() => onSwitch?.("revision")} />
 
       {/* 问卷数据是初稿写好以后才确认的（先不等数据、写成了调查方案，或换过数据）：按新数据修改，走修改线（2026-10-29 体检 A4） */}

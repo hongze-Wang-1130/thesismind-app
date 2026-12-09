@@ -138,7 +138,7 @@ function quickItem(project: Project, base: Omit<DocItem, "sentence" | "short" | 
 }
 
 /** 这篇论文里还要过问的那几环（2026-10-16 已有 / 需要 / 不需要）：不需要的收起；客户说“已有”、又不用传上来的（答辩稿 /
- *  答辩 PPT）也不算还没做完。我的论文卡片的进度、论文页的「下一步：xx」和默认打开哪一环都按这一份——以前卡片说“全部完成”，
+ *  答辩 PPT）也不算还没做完。我的论文卡片的进度、论文页的「下一步：xx」和默认打开哪一步都按这一份——以前卡片说“全部完成”，
  *  论文页还在指“下一步：答辩稿”，点进去是“你说已有，这一步不用做”。 */
 export function workingStages(stages: Stage[]): Stage[] {
   return stages.filter((stage) => stage.status !== "skipped"

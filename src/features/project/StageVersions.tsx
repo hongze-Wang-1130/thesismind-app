@@ -20,7 +20,7 @@ import type { ResultView } from "./revision/RevisionStudio";
 import { versionName as stageVersionName } from "./revision/shared";
 import type { Round } from "./revision/types";
 
-/** 每一环的版本与两个指针（当前版 / 定稿），以及"上游已更新"的提示。
+/** 每一步的版本与两个指针（当前版 / 定稿），以及"上游已更新"的提示。
  *
  * 任务书、开题、答辩稿、PPT：每次生成、上传都是新的一版，旧版留着能下载、能设回当前版、能删（只是隐藏）。
  * 后面的环节读定稿，没定稿读当前版。初稿线（初稿 + 各版修改稿）的当前版是最近完成的那一版。
@@ -276,9 +276,9 @@ export function VersionList({
   );
 }
 
-/** "上游已更新"：任务书或开题换了版，这一环已经做出来的那一版是按旧版写的。
+/** "上游已更新"：任务书或开题换了版，这一步已经做出来的那一版是按旧版写的。
  *  初稿线：一键开一轮修改（意见自动写成"按新版开题调整：……"，先给你确认清单）；其余环节：按新版重新生成一版。
- *  一行说清：哪一项变了 + 一个动作 + "不用改"；完整变化和"这一环怎么办"进 ⓘ。 */
+ *  一行说清：哪一项变了 + 一个动作 + "不用改"；完整变化和"这一步怎么办"进 ⓘ。 */
 export function UpstreamNotice({ project, stage, onRound }: { project: Project; stage: Stage; onRound?: () => void }) {
   const client = useQueryClient();
   const update = stage.upstream_update;

@@ -60,7 +60,7 @@ function fileLink(event: TimelineEvent): string {
   return "";
 }
 
-/** 这条事件能不能"跳过去看"：落在某一环、带着那一版（或那一轮）的记号 */
+/** 这条事件能不能"跳过去看"：落在某一步、带着那一版（或那一轮）的记号 */
 function jumpable(event: TimelineEvent): boolean {
   return Boolean(event.stage && (event.deliverable_id || event.version_id));
 }
@@ -163,7 +163,7 @@ export function DraftOrderRecord({ project }: { project: Project }) {
   );
 }
 
-/** onOpen：点"跳到这一版"——页面切回按环节看，打开那一环、点亮那一版（修改轮次还会打开它改了什么）。 */
+/** onOpen：点"跳到这一版"——页面切回按环节看，打开那一步、点亮那一版（修改轮次还会打开它改了什么）。 */
 export function UnitTimeline({ project, onOpen }: { project: Project; onOpen?: (event: TimelineEvent) => void }) {
   const [filter, setFilter] = useState("");
   const query = useQuery({
