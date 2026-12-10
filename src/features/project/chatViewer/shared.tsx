@@ -25,6 +25,8 @@ export type Described = {
   /** preview：没有专门看法的类型，按预览接口给的画（表格前若干行、压缩包清单、读出来的文字、文件信息） */
   viewer: "office" | "pdf" | "image" | "drawio" | "markdown" | "table" | "text" | "code" | "preview" | "download";
   edit: "" | "office" | "drawio" | "chart" | "text";
+  /** edit=drawio 时画布里打开是什么：shapes 框、线、字都能单独改；image 只有一整张图（先“转成可编辑的图”） */
+  canvas?: "shapes" | "image";
   version: number;
   latest: number;
   caption: string;

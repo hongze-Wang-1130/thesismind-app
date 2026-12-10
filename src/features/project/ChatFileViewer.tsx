@@ -26,7 +26,8 @@ import { type Described, type DownloadPart, Loading, Notice, messageOf } from "@
  *
  *  电脑上从右边滑出一块宽面板（能切全屏），手机上整屏。按后端 unit_chat_open 给的方式打开：
  *  - Word / Excel / PPT：在线 Office 编辑器（可编辑，编辑器里的“保存”或面板上的“保存”都存成新版本）；
- *  - SVG / 结构图：先看大图，“在画布里改”进内嵌画布，存成新版本（.drawio + SVG + PNG）；
+ *  - SVG / 结构图：先看大图，“在画布里改”进内嵌画布（框、线、字都是能单独改的图形），存成新版本（.drawio + SVG + PNG）；
+ *  - 只有一张图的（文件里的图、没留图源的老图）：按钮是“转成可编辑的图”——先认出框、线、字拆开再进画布，不把一张平图当成能改的；
  *  - 统计图：改数据、标题、坐标轴、配色，同一个渲染器重画，存成新版本；
  *  - PDF：浏览器自带的看法（分页、缩放、能选字）；浏览器显示不了 PDF（多数手机）就逐页图 + 一层能选中复制的文字；
  *  - 图片：大图，滚轮 / 按钮缩放、拖动；
@@ -97,7 +98,9 @@ function useViewer(target: OpenTarget) {
     setVersion(Number(value));
   };
   const versionOptions = (data?.versions ?? []).map((row) => ({ value: String(row.v), label: row.label }));
-  const editLabel = data?.edit === "drawio" ? "在画布里改" : data?.edit === "chart" ? "改数据" : data?.edit === "text" ? "修改" : "";
+  const editLabel =
+    data?.edit === "drawio" ? (data.canvas === "image" ? "转成可编辑的图" : "在画布里改")
+      : data?.edit === "chart" ? "改数据" : data?.edit === "text" ? "修改" : "";
   const subtitle = data
     ? target.source === "stage"
       ? "在线改完自动存成这一步的新一版，旧版本不动"
@@ -264,7 +267,9 @@ function Body({
 }) {
   const preview = (lead?: string) => <PreviewView path={`${base}/preview`} version={data.version} lead={lead} onDownload={onDownload} />;
   if (data.viewer === "office") return <OfficeView data={data} base={base} onSaved={onSaved} fallback={preview} />;
-  if (editing && data.edit === "drawio") return <DrawioEditor data={data} base={base} onCancel={onCancel} onSaved={onSaved} />;
+  if (editing && data.edit === "drawio") {
+    return <DrawioEditor data={data} base={base} rebuild={data.canvas === "image"} onCancel={onCancel} onSaved={onSaved} />;
+  }
   if (editing && data.edit === "chart") return <ChartEditor data={data} base={base} onCancel={onCancel} onSaved={onSaved} />;
   if (data.viewer === "image" || data.viewer === "drawio") {
     const path = data.raw || `${base}/file?v=${data.version}&part=${encodeURIComponent(data.preview)}`;

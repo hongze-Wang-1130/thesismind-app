@@ -4934,7 +4934,7 @@ export const EN: Record<string, string> = {
   "建筑结构 CAD 黑底风格（屏幕图层色）": "Architectural / structural CAD dark-background style (screen layer colours)",
   "结构分析软件风格（白底）": "Structural-analysis software style (white background)",
   "结构分析软件风格（黑底）": "Structural-analysis software style (dark background)",
-  "电气 CAD 风格（白底）": "Electrical CAD style (white background)",
+  "电气 CAD 出图风格（白底）": "Electrical CAD print style (white background)",
   "电气 CAD 风格（黑底）": "Electrical CAD style (dark background)",
   "原理图软件风格（白底）": "Schematic-editor style (white background)",
   "原理图软件风格（深色）": "Schematic-editor style (dark)",
