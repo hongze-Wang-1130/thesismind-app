@@ -3459,6 +3459,7 @@ export const EN: Record<string, string> = {
   "MATLAB 脚本": "MATLAB script",
   "表结构说明": "Table structure (Word)",
   "CAD 源文件": "CAD source",
+  "三维模型": "3D model",
   "源文件": "Source file",
   "在画布里改": "Edit on canvas",
   "送进绘图工作台：结构图、E-R 图每个框都能拖、能改字；统计图、框架图作为一张图放进去，可以加注、拼图。改好的图存在「我的图」里。":

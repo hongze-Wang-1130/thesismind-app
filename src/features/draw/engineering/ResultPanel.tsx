@@ -21,6 +21,7 @@ const FORMAT_LABEL: Record<string, { label: string; hint?: string }> = {
   svg: { label: "SVG 矢量图", hint: "放大不糊" },
   pdf: { label: "PDF" },
   dxf: { label: "CAD 源文件", hint: "DXF" },
+  step: { label: "三维模型", hint: "STEP" },
 };
 
 /** 一次算出几张图（剪力图、弯矩图……）：一排胶囊切着看 */

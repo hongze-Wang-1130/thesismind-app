@@ -111,6 +111,7 @@ const FORMAT_LABELS: Record<string, { label: string; hint: string }> = {
   pdf: { label: "PDF", hint: "" },
   docx: { label: "表结构说明", hint: "Word" },
   dxf: { label: "CAD 源文件", hint: "DXF" },
+  step: { label: "三维模型", hint: "STEP" },
   drawio: { label: "源文件", hint: ".drawio" },
 };
 const FRAMEWORK_NAMES: Record<string, string> = {
